@@ -388,10 +388,18 @@ function readLocalTimeZone(): string | undefined {
   }
 }
 
+function runAutomaticUpdateCheck(errorLabel: string): void {
+  if (isDev() || isCindyPersonalRuntime()) return;
+  checkForUpdate().catch((err) => {
+    log.error(errorLabel, err);
+  });
+}
+
 function autoUpdateSettingsWire() {
   const state = readAutoUpdateSettingsState();
   const timeZone = readLocalTimeZone();
   return {
+    autoCheckUpdates: state.value.autoCheckUpdates !== false,
     autoRelaunchOnIdle: state.value.autoRelaunchOnIdle,
     autoUpdateWindow: state.value.autoUpdateWindow,
     isCustomized: isIdleAutoUpdateCustomized(state),
@@ -2706,17 +2714,25 @@ export function initUpdateService({
       throwIpcError('INVALID_PARAMS', 'auto update settings payload required');
     }
     const raw = payload as Record<string, unknown>;
+    const hasAutoCheckUpdates = Object.prototype.hasOwnProperty.call(raw, 'autoCheckUpdates');
     const hasAutoRelaunch = Object.prototype.hasOwnProperty.call(raw, 'autoRelaunchOnIdle');
     const hasWindow = Object.prototype.hasOwnProperty.call(raw, 'autoUpdateWindow');
     const hasScheduled = Object.prototype.hasOwnProperty.call(raw, 'scheduledRelaunch');
-    if (!hasAutoRelaunch && !hasWindow && !hasScheduled) {
-      throwIpcError('INVALID_PARAMS', 'autoRelaunchOnIdle, autoUpdateWindow or scheduledRelaunch required');
+    if (!hasAutoCheckUpdates && !hasAutoRelaunch && !hasWindow && !hasScheduled) {
+      throwIpcError('INVALID_PARAMS', 'autoCheckUpdates, autoRelaunchOnIdle, autoUpdateWindow or scheduledRelaunch required');
     }
     const patch: {
+      autoCheckUpdates?: boolean;
       autoRelaunchOnIdle?: boolean;
       autoUpdateWindow?: AutoUpdateWindow | null;
       scheduledRelaunch?: ScheduledRelaunchSetting | null;
     } = {};
+    if (hasAutoCheckUpdates) {
+      if (typeof raw.autoCheckUpdates !== 'boolean') {
+        throwIpcError('INVALID_PARAMS', 'autoCheckUpdates required (boolean)');
+      }
+      patch.autoCheckUpdates = raw.autoCheckUpdates;
+    }
     if (hasScheduled) {
       assertTrustedAppRendererEvent(event);
       const scheduled = parseScheduledRelaunch(raw.scheduledRelaunch);
@@ -2745,7 +2761,12 @@ export function initUpdateService({
         patch.autoUpdateWindow = parsed;
       }
     }
+    const autoCheckWasEnabled = readAutoUpdateSettings().autoCheckUpdates !== false;
     writeAutoUpdateSettings(patch);
+    if (patch.autoCheckUpdates === true && !autoCheckWasEnabled && firstCheckTimer === null) {
+      log.info('Automatic update checks enabled — checking now');
+      runAutomaticUpdateCheck('Background check threw:');
+    }
     void evaluateAutoRelaunch('settings-set');
     if (hasScheduled) syncScheduledRelaunchSetting();
     return autoUpdateSettingsWire();
@@ -3054,16 +3075,17 @@ export function initUpdateService({
 
   firstCheckTimer = setTimeout(() => {
     firstCheckTimer = null;
-    log.info('First background check fires');
-    checkForUpdate().catch((err) => {
-      log.error('Background check threw:', err);
-    });
+    if (readAutoUpdateSettings().autoCheckUpdates === false) {
+      log.info('First background check skipped — automatic update checks disabled');
+    } else {
+      log.info('First background check fires');
+      runAutomaticUpdateCheck('Background check threw:');
+    }
 
     pollTimer = setInterval(() => {
+      if (readAutoUpdateSettings().autoCheckUpdates === false) return;
       log.info('Poll timer fires');
-      checkForUpdate().catch((err) => {
-        log.error('Poll check threw:', err);
-      });
+      runAutomaticUpdateCheck('Poll check threw:');
     }, POLL_INTERVAL_MS);
   }, FIRST_CHECK_DELAY_MS);
 

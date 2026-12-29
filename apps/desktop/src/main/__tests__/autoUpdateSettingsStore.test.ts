@@ -23,17 +23,27 @@ describe('auto update settings store', () => {
     expect(store.__testing.normalize({ scheduledRelaunch: { hour: 4, weekdays: [] } }).scheduledRelaunch).toBeNull();
   });
 
-  it('never carries the scheduled forced install to or from another computer', async () => {
-    store.writeAutoUpdateSettings({ autoRelaunchOnIdle: true, scheduledRelaunch: { hour: 3, weekdays: [1] } });
-    expect(store.autoUpdatePortableSettings.readCustomized()).toEqual({ autoRelaunchOnIdle: true });
-
-    store.writeAutoUpdateSettings({ autoRelaunchOnIdle: false, scheduledRelaunch: null });
-    await store.autoUpdatePortableSettings.applyPatch(() => ({ autoRelaunchOnIdle: true, scheduledRelaunch: { hour: 5, weekdays: [2] } }));
-    expect(store.readAutoUpdateSettings()).toMatchObject({ autoRelaunchOnIdle: true, scheduledRelaunch: null });
+  it('defaults automatic update checks to on and ignores non-boolean values', () => {
+    expect(store.__testing.normalize({}).autoCheckUpdates).toBe(true);
+    expect(store.__testing.normalize({ autoCheckUpdates: false }).autoCheckUpdates).toBe(false);
+    expect(store.__testing.normalize({ autoCheckUpdates: 'false' }).autoCheckUpdates).toBe(true);
   });
 
-  it('keeps the idle switch reset separate from the scheduled forced install', () => {
-    store.writeAutoUpdateSettings({ autoRelaunchOnIdle: false, autoUpdateWindow: null, scheduledRelaunch: { hour: 3, weekdays: [1] } });
+  it('never carries device-local update checks or the scheduled forced install to another computer', async () => {
+    store.writeAutoUpdateSettings({ autoRelaunchOnIdle: true, autoCheckUpdates: false, scheduledRelaunch: { hour: 3, weekdays: [1] } });
+    expect(store.autoUpdatePortableSettings.readCustomized()).toEqual({ autoRelaunchOnIdle: true });
+
+    store.writeAutoUpdateSettings({ autoRelaunchOnIdle: false, autoCheckUpdates: true, scheduledRelaunch: null });
+    await store.autoUpdatePortableSettings.applyPatch(() => ({
+      autoRelaunchOnIdle: true,
+      autoCheckUpdates: false,
+      scheduledRelaunch: { hour: 5, weekdays: [2] },
+    }));
+    expect(store.readAutoUpdateSettings()).toMatchObject({ autoRelaunchOnIdle: true, autoCheckUpdates: true, scheduledRelaunch: null });
+  });
+
+  it('keeps the idle switch reset separate from automatic checks and the scheduled forced install', () => {
+    store.writeAutoUpdateSettings({ autoCheckUpdates: false, autoRelaunchOnIdle: false, autoUpdateWindow: null, scheduledRelaunch: { hour: 3, weekdays: [1] } });
     expect(store.isIdleAutoUpdateCustomized(store.readAutoUpdateSettingsState())).toBe(false);
 
     store.writeAutoUpdateSettings({ autoRelaunchOnIdle: true, autoUpdateWindow: { startHour: 2, durationHours: 2 } });
@@ -42,6 +52,6 @@ describe('auto update settings store', () => {
     store.resetIdleAutoUpdateSettings();
     const state = store.readAutoUpdateSettingsState();
     expect(store.isIdleAutoUpdateCustomized(state)).toBe(false);
-    expect(state.value).toEqual({ autoRelaunchOnIdle: false, autoUpdateWindow: null, scheduledRelaunch: { hour: 3, weekdays: [1] } });
+    expect(state.value).toEqual({ autoCheckUpdates: false, autoRelaunchOnIdle: false, autoUpdateWindow: null, scheduledRelaunch: { hour: 3, weekdays: [1] } });
   });
 });

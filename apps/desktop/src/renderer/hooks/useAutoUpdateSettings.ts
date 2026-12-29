@@ -3,6 +3,7 @@ import { parseAutoUpdateWindow, type AutoUpdateWindow } from '@cindy/device-link
 import { parseScheduledRelaunch, type ScheduledRelaunchSetting } from '../../shared/scheduledRelaunch';
 
 export interface AutoUpdateSettingsState {
+  autoCheckUpdates: boolean;
   autoRelaunchOnIdle: boolean;
   autoUpdateWindow: AutoUpdateWindow | null;
   isCustomized: boolean;
@@ -15,6 +16,7 @@ export interface AutoUpdateSettingsState {
 }
 
 const INITIAL: AutoUpdateSettingsState = {
+  autoCheckUpdates: true,
   autoRelaunchOnIdle: false,
   autoUpdateWindow: null,
   isCustomized: false,
@@ -28,6 +30,7 @@ const INITIAL: AutoUpdateSettingsState = {
 
 function normalize(payload: AutoUpdateSettingsPayload): AutoUpdateSettingsState {
   return {
+    autoCheckUpdates: payload.autoCheckUpdates !== false,
     autoRelaunchOnIdle: payload.autoRelaunchOnIdle === true,
     autoUpdateWindow:
       payload.autoUpdateWindow === null || payload.autoUpdateWindow === undefined
@@ -48,6 +51,7 @@ function normalize(payload: AutoUpdateSettingsPayload): AutoUpdateSettingsState 
 
 export function useAutoUpdateSettings(): {
   state: AutoUpdateSettingsState;
+  setAutoCheckUpdates: (enabled: boolean) => Promise<void>;
   setAutoRelaunchOnIdle: (enabled: boolean) => Promise<void>;
   setAutoUpdateWindow: (window: AutoUpdateWindow | null) => Promise<void>;
   setScheduledRelaunch: (setting: ScheduledRelaunchSetting | null) => Promise<void>;
@@ -67,6 +71,13 @@ export function useAutoUpdateSettings(): {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  const setAutoCheckUpdates = useCallback(async (enabled: boolean) => {
+    const payload = await window.electronAPI.setAutoUpdateSettings({
+      autoCheckUpdates: enabled,
+    });
+    setState(normalize(payload));
   }, []);
 
   const setAutoRelaunchOnIdle = useCallback(async (enabled: boolean) => {
@@ -95,5 +106,5 @@ export function useAutoUpdateSettings(): {
     setState(normalize(payload));
   }, []);
 
-  return { state, setAutoRelaunchOnIdle, setAutoUpdateWindow, setScheduledRelaunch, reset };
+  return { state, setAutoCheckUpdates, setAutoRelaunchOnIdle, setAutoUpdateWindow, setScheduledRelaunch, reset };
 }

@@ -3533,6 +3533,11 @@
         }
       },
       "openLogsDirError": "ログディレクトリを開けませんでした",
+      "updateCheckLabel": "アップデートを自動で確認",
+      "updateCheckDescription": "起動時と 30 分ごとに新しいバージョンを自動で確認してダウンロードします。オフにすると自動確認は停止しますが、「About」ページで手動確認は引き続き行えます。",
+      "updateCheckEnabledToast": "アップデートの自動確認をオンにしました",
+      "updateCheckDisabledToast": "アップデートの自動確認をオフにしました",
+      "updateCheckSaveFailed": "アップデート確認の設定を保存できませんでした",
       "autoUpdateLabel": "アイドル時に更新をインストール",
       "autoUpdateDescription": "更新のダウンロード完了後、このコンピューターが 10 分間操作されず、実行中のタスクがない場合に、アプリを自動的に再起動してインストールします。",
       "linuxUpdateDescription": "システムの .deb インストールは更新時にシステムパスワードの入力が必要なため、更新は再起動を選択したときに適用されます。その他のインストール方法は、対応するパッケージマネージャーから更新してください。",

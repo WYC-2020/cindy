@@ -3533,6 +3533,11 @@
         }
       },
       "openLogsDirError": "開啟日誌目錄失敗",
+      "updateCheckLabel": "自動檢查更新",
+      "updateCheckDescription": "啟動後以及每隔 30 分鐘自動檢查並下載新版本。關閉後不再自動檢測更新，仍可在關於頁手動檢查。",
+      "updateCheckEnabledToast": "已開啟自動檢查更新",
+      "updateCheckDisabledToast": "已關閉自動檢查更新",
+      "updateCheckSaveFailed": "儲存更新檢測設定失敗",
       "autoUpdateLabel": "空閒時自動安裝更新",
       "autoUpdateDescription": "更新下載完成後，當這臺電腦 10 分鐘無操作且沒有任務執行時，自動重啟應用完成安裝。",
       "linuxUpdateDescription": "系統 .deb 安裝更新時需要輸入系統密碼，更新在你選擇重新啟動時生效。其他安裝方式請透過對應套件管理器更新。",

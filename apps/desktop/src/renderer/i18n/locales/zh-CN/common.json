@@ -3533,6 +3533,11 @@
         }
       },
       "openLogsDirError": "打开日志目录失败",
+      "updateCheckLabel": "自动检查更新",
+      "updateCheckDescription": "启动后以及每隔 30 分钟自动检查并下载新版本。关闭后不再自动检测更新，仍可在关于页手动检查。",
+      "updateCheckEnabledToast": "已开启自动检查更新",
+      "updateCheckDisabledToast": "已关闭自动检查更新",
+      "updateCheckSaveFailed": "保存更新检测设置失败",
       "autoUpdateLabel": "空闲时自动安装更新",
       "autoUpdateDescription": "更新下载完成后，当这台电脑 10 分钟无操作且没有任务运行时，自动重启应用完成安装。",
       "linuxUpdateDescription": "系统 .deb 安装更新时需要输入系统密码，更新在你选择重启时生效。其他安装方式请通过对应包管理器更新。",

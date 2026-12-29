@@ -30,6 +30,7 @@ export function inspectAutoUpdateSettings() {
     normalize,
     validate: (raw) =>
       validateOptionalSettingsFields(raw, {
+        autoCheckUpdates: isSettingBoolean,
         autoRelaunchOnIdle: isSettingBoolean,
         autoUpdateWindow: isSettingAutoUpdateWindow,
         scheduledRelaunch: isSettingScheduledRelaunch,
@@ -38,18 +39,21 @@ export function inspectAutoUpdateSettings() {
 }
 
 export interface AutoUpdateSettings {
+  autoCheckUpdates: boolean;
   autoRelaunchOnIdle: boolean;
   autoUpdateWindow: AutoUpdateWindow | null;
   scheduledRelaunch: ScheduledRelaunchSetting | null;
 }
 
 const DEFAULTS: AutoUpdateSettings = {
+  autoCheckUpdates: true,
   autoRelaunchOnIdle: false,
   autoUpdateWindow: null,
   scheduledRelaunch: null,
 };
 
 export const SCHEDULED_RELAUNCH_SETTING_KEY = 'scheduledRelaunch' satisfies keyof AutoUpdateSettings;
+const AUTO_CHECK_UPDATES_SETTING_KEY = 'autoCheckUpdates' satisfies keyof AutoUpdateSettings;
 const IDLE_AUTO_UPDATE_KEYS: readonly string[] = ['autoRelaunchOnIdle', 'autoUpdateWindow'] satisfies Array<keyof AutoUpdateSettings>;
 
 function settingsFilePath(): string {
@@ -64,6 +68,10 @@ function normalize(raw: unknown): AutoUpdateSettings {
       ? null
       : parseAutoUpdateWindow(r.autoUpdateWindow) ?? DEFAULTS.autoUpdateWindow;
   return {
+    autoCheckUpdates:
+      typeof r.autoCheckUpdates === 'boolean'
+        ? r.autoCheckUpdates
+        : DEFAULTS.autoCheckUpdates,
     autoRelaunchOnIdle:
       typeof r.autoRelaunchOnIdle === 'boolean'
         ? r.autoRelaunchOnIdle
@@ -112,5 +120,5 @@ export function resetIdleAutoUpdateSettings(): void {
 export const __testing = { normalize };
 
 export const autoUpdatePortableSettings = portableOverrideSettings(store, {
-  omitKeys: [SCHEDULED_RELAUNCH_SETTING_KEY],
+  omitKeys: [SCHEDULED_RELAUNCH_SETTING_KEY, AUTO_CHECK_UPDATES_SETTING_KEY],
 });

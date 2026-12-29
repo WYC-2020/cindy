@@ -1111,6 +1111,7 @@ interface AutoUpdateWindowPayload {
 }
 
 interface AutoUpdateSettingsPayload {
+  autoCheckUpdates?: boolean;
   autoRelaunchOnIdle: boolean;
   autoUpdateWindow?: AutoUpdateWindowPayload | null;
   isCustomized?: boolean;
@@ -4805,6 +4806,7 @@ interface ElectronAPI {
   /** Query and update auto-apply settings for downloaded app updates. */
   getAutoUpdateSettings: () => Promise<AutoUpdateSettingsPayload>;
   setAutoUpdateSettings: (settings: {
+    autoCheckUpdates?: boolean;
     autoRelaunchOnIdle?: boolean;
     autoUpdateWindow?: AutoUpdateWindowPayload | null;
     scheduledRelaunch?: { hour: number; weekdays: number[] } | null;

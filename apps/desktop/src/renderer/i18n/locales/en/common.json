@@ -3571,6 +3571,11 @@
         }
       },
       "openLogsDirError": "Failed to open logs directory",
+      "updateCheckLabel": "Check for updates automatically",
+      "updateCheckDescription": "Automatically check for and download new versions at startup and every 30 minutes. When turned off, automatic update checks stop; you can still check manually on the About page.",
+      "updateCheckEnabledToast": "Automatic update checks enabled",
+      "updateCheckDisabledToast": "Automatic update checks disabled",
+      "updateCheckSaveFailed": "Failed to save update check settings",
       "autoUpdateLabel": "Install updates while idle",
       "autoUpdateDescription": "After an update finishes downloading, restart the app to install it when this computer has been idle for 10 minutes and no sessions are running.",
       "linuxUpdateDescription": "System .deb installs require your system password to update, so updates apply when you choose to restart. Other installations update through their package manager.",

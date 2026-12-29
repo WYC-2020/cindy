@@ -3571,6 +3571,11 @@
         }
       },
       "openLogsDirError": "Protokollverzeichnis konnte nicht geöffnet werden",
+      "updateCheckLabel": "Automatisch nach Updates suchen",
+      "updateCheckDescription": "Sucht beim Start und alle 30 Minuten automatisch nach neuen Versionen und lädt sie herunter. Wenn deaktiviert, werden automatische Update-Prüfungen beendet; manuell kannst du auf der Seite „Über“ weiterhin suchen.",
+      "updateCheckEnabledToast": "Automatische Update-Prüfung aktiviert",
+      "updateCheckDisabledToast": "Automatische Update-Prüfung deaktiviert",
+      "updateCheckSaveFailed": "Einstellungen für die Update-Prüfung konnten nicht gespeichert werden",
       "autoUpdateLabel": "Updates bei Inaktivität installieren",
       "autoUpdateDescription": "Nach dem Herunterladen eines Updates die App zur Installation neu starten, wenn dieser Computer seit 10 Minuten inaktiv ist und keine Aufgaben ausgeführt werden.",
       "linuxUpdateDescription": "Systemweite .deb-Installationen fragen beim Aktualisieren nach deinem Systempasswort, daher werden Updates erst bei einem von dir gewählten Neustart angewendet. Andere Installationen werden über ihren Paketmanager aktualisiert.",

@@ -39,6 +39,16 @@ export const aboutSettings = defineSettings({
     textValues: () => ({ name: 'Claude Code / Codex / Pi' }),
     sectionKey: 'settings.tabs.about',
   },
+  updateCheckLabel: {
+    id: 'settings.about.updateCheckLabel',
+    fallbackTargetId: 'settings-panel-about',
+    tab: 'about',
+    targetId: 'settings-search-settings-about-updateCheckLabel',
+    titleKey: 'settings.about.updateCheckLabel',
+    descriptionKey: 'settings.about.updateCheckDescription',
+    aliases: ['自动检查更新', '更新检测', '关闭更新检测', 'check for updates automatically', 'automatic update check'],
+    sectionKey: 'settings.tabs.about',
+  },
   autoUpdateLabel: {
     id: 'settings.about.autoUpdateLabel',
     fallbackTargetId: 'settings-panel-about',

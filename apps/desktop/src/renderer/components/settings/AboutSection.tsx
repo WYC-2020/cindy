@@ -485,6 +485,7 @@ export function AboutSection() {
         {!window.electronAPI.hostClientMode && (
           <AppVersionRow label={t(aboutSettings.appVersionLabel.titleKey)} />
         )}
+        <UpdateCheckToggleRow />
         <AutoUpdateToggleRow showScheduledRelaunch />
         <AnalyticsToggleRow />
         {!window.electronAPI.hostClientMode && window.electronAPI.engineRoot && <EngineRootRow />}
@@ -862,6 +863,44 @@ function ScheduledRelaunchRows({
         </div>
       )}
     </SettingsField>
+  );
+}
+
+export function UpdateCheckToggleRow() {
+  const { t } = useTranslation();
+  const { state, setAutoCheckUpdates } = useAutoUpdateSettings();
+  const [saving, setSaving] = useState(false);
+
+  const handleToggle = async (next: boolean) => {
+    setSaving(true);
+    try {
+      await setAutoCheckUpdates(next);
+      toast.success(
+        next
+          ? t('settings.about.updateCheckEnabledToast')
+          : t('settings.about.updateCheckDisabledToast'),
+      );
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t('settings.about.updateCheckSaveFailed'));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <SettingsRow
+      title={<span id={aboutSettings.updateCheckLabel.targetId}>{t(aboutSettings.updateCheckLabel.titleKey)}</span>}
+      hint={t(aboutSettings.updateCheckLabel.descriptionKey)}
+      trailing={
+        <Switch
+          data-setting-id={aboutSettings.updateCheckLabel.id}
+          checked={state.autoCheckUpdates !== false}
+          disabled={state.loading || saving}
+          onCheckedChange={(next) => void handleToggle(next)}
+          aria-label={t(aboutSettings.updateCheckLabel.titleKey)}
+        />
+      }
+    />
   );
 }
 

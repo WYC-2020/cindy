@@ -3126,6 +3126,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     download?: import('../shared/downloadProgress').DownloadProgress;
   }> => ipcRenderer.invoke('update-get-status'),
   getAutoUpdateSettings: (): Promise<{
+    autoCheckUpdates?: boolean;
     autoRelaunchOnIdle: boolean;
     autoUpdateWindow?: { startHour: number; durationHours: number } | null;
     isCustomized?: boolean;
@@ -3136,10 +3137,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
     timeZone?: string;
   }> => ipcRenderer.invoke('update-auto-settings-get'),
   setAutoUpdateSettings: (settings: {
+    autoCheckUpdates?: boolean;
     autoRelaunchOnIdle?: boolean;
     autoUpdateWindow?: { startHour: number; durationHours: number } | null;
     scheduledRelaunch?: { hour: number; weekdays: number[] } | null;
   }): Promise<{
+    autoCheckUpdates?: boolean;
     autoRelaunchOnIdle: boolean;
     autoUpdateWindow?: { startHour: number; durationHours: number } | null;
     isCustomized?: boolean;
@@ -3150,6 +3153,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     timeZone?: string;
   }> => ipcRenderer.invoke('update-auto-settings-set', settings),
   resetAutoUpdateSettings: (): Promise<{
+    autoCheckUpdates?: boolean;
     autoRelaunchOnIdle: boolean;
     autoUpdateWindow?: { startHour: number; durationHours: number } | null;
     isCustomized?: boolean;

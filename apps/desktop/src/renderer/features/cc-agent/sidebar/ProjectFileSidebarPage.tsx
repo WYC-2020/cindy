@@ -77,13 +77,6 @@ export function ProjectFileSidebarPage({ project, onBack }: ProjectFileSidebarPa
     [bridge, copyPath],
   );
 
-  const handleSelectFile = useCallback(
-    (relPath: string) => {
-      referenceFile(relPath);
-    },
-    [referenceFile],
-  );
-
   const handleInsertMention = useCallback(
     (entry: DirEntry) => {
       referenceFile(entry.relPath);
@@ -155,14 +148,14 @@ export function ProjectFileSidebarPage({ project, onBack }: ProjectFileSidebarPa
               isLoading={projectFiles.isLoading}
               indexError={projectFiles.error}
               selectedPath={selectedPath}
-              onSelectFile={handleSelectFile}
+              onSelectFile={referenceFile}
             />
           ) : (
             <FileTreeView
               tree={tree}
               scrollScope="project-file-sidebar"
               selectedPath={selectedPath}
-              onSelectFile={handleSelectFile}
+              onSelectFile={referenceFile}
               onRetry={handleRefresh}
               onInsertMention={handleInsertMention}
               onCopyFilePath={handleCopyFilePath}

@@ -3533,6 +3533,11 @@
         }
       },
       "openLogsDirError": "日誌目錄未能啟",
+      "updateCheckLabel": "自檢更新",
+      "updateCheckDescription": "啟應用後及每 30 分鐘自檢並取下新版本。闔之則不復自檢更新，仍可於關於頁手檢。",
+      "updateCheckEnabledToast": "已啟自檢更新",
+      "updateCheckDisabledToast": "已闔自檢更新",
+      "updateCheckSaveFailed": "更新檢測之設未能存",
       "autoUpdateLabel": "閒時自裝更新",
       "autoUpdateDescription": "更新取下既畢，若此機 10 分鐘無操作且無差事方行，則自重啟應用以成安裝。",
       "linuxUpdateDescription": "系統 .deb 安裝更新時須輸入系統密碼，更新於君擇重啟時生效。他法所裝者，請以相應套件管理器更新。",

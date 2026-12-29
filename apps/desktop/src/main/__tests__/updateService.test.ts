@@ -44,6 +44,7 @@ vi.mock('../betaReleaseMetadata', () => ({ readBetaReleaseSchema }));
 const hotUpdateAgentBinary = vi.fn(async () => ({ ready: true, applied: true, changed: true }));
 vi.mock('../agent-binaries/index.js', () => ({ hotUpdate: hotUpdateAgentBinary }));
 type TestAutoUpdateSettings = {
+  autoCheckUpdates?: boolean;
   autoRelaunchOnIdle: boolean;
   autoUpdateWindow?: { startHour: number; durationHours: number } | null;
   scheduledRelaunch?: { hour: number; weekdays: number[] } | null;
@@ -5915,6 +5916,95 @@ describe('scheduled forced relaunch', () => {
       expect(set?.(event, { scheduledRelaunch: { hour: 4, weekdays: [5, 1] } }))
         .toMatchObject({ scheduledRelaunch: { hour: 4, weekdays: [1, 5] } });
       expect(writeAutoUpdateSettings).toHaveBeenCalledWith({ scheduledRelaunch: { hour: 4, weekdays: [1, 5] } });
+    } finally {
+      service.stopUpdateService();
+    }
+  });
+});
+
+describe('automatic update check setting', () => {
+  it('skips background checks while automatic checks are disabled', async () => {
+    readAutoUpdateSettings.mockReturnValue({ autoRelaunchOnIdle: true, autoCheckUpdates: false });
+    const service = await freshUpdateService('darwin', 'x64');
+    service.initUpdateService();
+    try {
+      await vi.advanceTimersByTimeAsync(65_000);
+      expect(fetchManifest).not.toHaveBeenCalled();
+    } finally {
+      service.stopUpdateService();
+    }
+  });
+
+  it('runs the first background check and polling while automatic checks are enabled', async () => {
+    readAutoUpdateSettings.mockReturnValue({ autoRelaunchOnIdle: true, autoCheckUpdates: true });
+    fetchManifest.mockResolvedValue(updateManifest('0.0.64'));
+    const service = await freshUpdateService('darwin', 'x64');
+    service.initUpdateService();
+    try {
+      await vi.advanceTimersByTimeAsync(9_999);
+      expect(fetchManifest).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(fetchManifest).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(30 * 60_000);
+      expect(fetchManifest).toHaveBeenCalledTimes(2);
+    } finally {
+      service.stopUpdateService();
+    }
+  });
+
+  it('keeps manual update checks available while automatic checks are disabled', async () => {
+    readAutoUpdateSettings.mockReturnValue({ autoRelaunchOnIdle: false, autoCheckUpdates: false });
+    fetchManifest.mockResolvedValue(updateManifest());
+    download.mockImplementation(async ({ targetPath }: { targetPath: string }) => {
+      fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+      fs.writeFileSync(targetPath, 'update');
+      return { path: targetPath, size: 123 };
+    });
+    const service = await freshUpdateService('darwin', 'x64');
+    service.initUpdateService();
+    try {
+      await vi.advanceTimersByTimeAsync(65_000);
+      expect(fetchManifest).not.toHaveBeenCalled();
+      await expect(ipcHandlers.get('update-check-now')?.()).resolves.toEqual({ result: 'ready' });
+      expect(fetchManifest).toHaveBeenCalledTimes(1);
+    } finally {
+      service.stopUpdateService();
+    }
+  });
+
+  it('checks once enabled later and skips subsequent polling after it is disabled', async () => {
+    readAutoUpdateSettings.mockReturnValue({ autoRelaunchOnIdle: false, autoCheckUpdates: false });
+    fetchManifest.mockResolvedValue(updateManifest('0.0.64'));
+    const service = await freshUpdateService('darwin', 'x64');
+    service.initUpdateService();
+    const set = ipcHandlers.get('update-auto-settings-set');
+    try {
+      expect(ipcHandlers.get('update-auto-settings-get')?.()).toMatchObject({ autoCheckUpdates: false });
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(fetchManifest).not.toHaveBeenCalled();
+
+      expect(set?.({ sender: { id: 1 } }, { autoCheckUpdates: true })).toMatchObject({ autoCheckUpdates: true });
+      expect(writeAutoUpdateSettings).toHaveBeenCalledWith({ autoCheckUpdates: true });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchManifest).toHaveBeenCalledTimes(1);
+
+      expect(set?.({ sender: { id: 1 } }, { autoCheckUpdates: false })).toMatchObject({ autoCheckUpdates: false });
+      await vi.advanceTimersByTimeAsync(30 * 60_000);
+      expect(fetchManifest).toHaveBeenCalledTimes(1);
+    } finally {
+      service.stopUpdateService();
+    }
+  });
+
+  it('validates the automatic update check flag', async () => {
+    const service = await freshUpdateService('darwin', 'x64');
+    service.initUpdateService();
+    const set = ipcHandlers.get('update-auto-settings-set');
+    try {
+      expect(() => set?.({ sender: { id: 1 } }, {})).toThrow('autoCheckUpdates');
+      expect(() => set?.({ sender: { id: 1 } }, { autoCheckUpdates: 'yes' })).toThrow('autoCheckUpdates');
+      expect(set?.({ sender: { id: 1 } }, { autoCheckUpdates: false })).toMatchObject({ autoCheckUpdates: false });
+      expect(writeAutoUpdateSettings).toHaveBeenCalledWith({ autoCheckUpdates: false });
     } finally {
       service.stopUpdateService();
     }

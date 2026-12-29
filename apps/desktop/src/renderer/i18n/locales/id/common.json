@@ -3568,6 +3568,11 @@
         }
       },
       "openLogsDirError": "Gagal membuka direktori log",
+      "updateCheckLabel": "Periksa pembaruan secara otomatis",
+      "updateCheckDescription": "Periksa dan unduh versi baru secara otomatis saat mulai dan setiap 30 menit. Saat dimatikan, pemeriksaan pembaruan otomatis berhenti; Anda tetap dapat memeriksa secara manual di halaman Tentang.",
+      "updateCheckEnabledToast": "Pemeriksaan pembaruan otomatis diaktifkan",
+      "updateCheckDisabledToast": "Pemeriksaan pembaruan otomatis dinonaktifkan",
+      "updateCheckSaveFailed": "Gagal menyimpan pengaturan pemeriksaan pembaruan",
       "autoUpdateLabel": "Instal pembaruan otomatis ketika idle",
       "autoUpdateDescription": "Setelah pembaruan selesai diunduh, aplikasi akan dimulai ulang untuk menyelesaikan instalasi ketika komputer ini tidak digunakan selama 10 menit dan tidak ada tugas yang berjalan.",
       "linuxUpdateDescription": "Pembaruan berlaku ketika kamu memilih mulai ulang. Instalasi .deb sistem memerlukan kata sandi sistem, instalasi direktori pengguna tidak. Metode instalasi lain diperbarui melalui manajer paketnya.",

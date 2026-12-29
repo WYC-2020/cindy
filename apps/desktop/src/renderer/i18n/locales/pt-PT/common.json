@@ -3619,6 +3619,11 @@
         }
       },
       "openLogsDirError": "Não foi possível abrir o diretório de registos",
+      "updateCheckLabel": "Verificar atualizações automaticamente",
+      "updateCheckDescription": "Verifica e transfere novas versões automaticamente ao iniciar e a cada 30 minutos. Quando desativado, as verificações automáticas param; pode continuar a verificar manualmente na página Acerca de.",
+      "updateCheckEnabledToast": "Verificação automática de atualizações ativada",
+      "updateCheckDisabledToast": "Verificação automática de atualizações desativada",
+      "updateCheckSaveFailed": "Falha ao guardar as definições de verificação de atualizações",
       "autoUpdateLabel": "Instalar atualizações durante a inatividade",
       "autoUpdateDescription": "Após concluir a transferência de uma atualização, reiniciar a aplicação para a instalar quando este computador estiver inativo há 10 minutos e não houver tarefas em execução.",
       "linuxUpdateDescription": "As instalações .deb de sistema pedem a palavra-passe do sistema ao atualizar, por isso as atualizações são aplicadas no reinício escolhido por si. Outras instalações são atualizadas através do respetivo gestor de pacotes.",
