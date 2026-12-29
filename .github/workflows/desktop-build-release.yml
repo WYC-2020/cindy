@@ -57,6 +57,15 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
+      - name: Fetch migration freeze baseline commits
+        shell: bash
+        run: |
+          for commit in $(node -e "const b=require('./apps/desktop/drizzle/migration-baseline.json'); process.stdout.write([...new Set([b.sourceCommit, b.runtimeSourceCommit])].filter(Boolean).join(' '))"); do
+            if ! git cat-file -e "${commit}^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 origin "$commit" || git fetch --no-tags --unshallow origin
+            fi
+          done
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
