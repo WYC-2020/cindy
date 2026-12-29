@@ -40,7 +40,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build & package (Windows NSIS installer + portable)
-        run: pnpm --filter desktop make
+        run: pnpm --filter desktop build
         env:
           CINDY_WIN_SIGN_CMD: ''
 
