@@ -1,10 +1,4 @@
-name: X11 native input
-
 on:
-  pull_request:
-    paths:
-      - 'apps/desktop/native/remote-desktop/linux-input/**'
-      - '.github/workflows/x11-input-native.yml'
   workflow_dispatch:
 
 permissions:

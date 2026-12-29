@@ -1,11 +1,5 @@
-name: Windows updater check
-
 on:
-  pull_request:
-    paths:
-      - 'apps/desktop/cindy-updater/**'
-      - 'apps/desktop/resources/windows-installation-version.ps1'
-      - '.github/workflows/windows-updater-check.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

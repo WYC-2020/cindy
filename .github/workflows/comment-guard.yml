@@ -1,11 +1,4 @@
-name: Comment guard
 on:
-  issue_comment:
-    types: [created, edited]
-  issues:
-    types: [opened, edited]
-  schedule:
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions: {}

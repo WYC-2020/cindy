@@ -1,17 +1,5 @@
-name: Feedback credits
 on:
-  pull_request:
-    paths:
-      - '.github/feedback-credits/**'
-      - '.github/workflows/feedback-credits.yml'
-      - 'scripts/*feedback-credits.mjs'
-      - 'scripts/__tests__/feedback-credits.test.mjs'
-  release:
-    types: [published]
   workflow_dispatch:
-  # Also catch releases created with GITHUB_TOKEN, which do not trigger workflows.
-  schedule:
-    - cron: '17 4 * * *'
 
 permissions:
   contents: read

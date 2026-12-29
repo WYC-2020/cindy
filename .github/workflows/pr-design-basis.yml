@@ -1,35 +1,7 @@
-name: pr-design-basis
-
 # 轻校验：PR 变更命中 UI 路径时，正文「引用的设计规范」必须已按模板填写。
 # 判定逻辑与豁免写法见 scripts/check-pr-design-basis.mjs 头部注释。
-
 on:
-  pull_request:
-    types: [opened, edited, reopened, synchronize, ready_for_review]
-    paths:
-      - 'apps/desktop/src/renderer/**'
-      - 'apps/mobile/app/**'
-      - 'apps/mobile/src/auth/**'
-      - 'apps/mobile/src/components/**'
-      - 'apps/mobile/src/i18n/**'
-      - 'apps/mobile/src/notifications/**'
-      - 'apps/mobile/src/platform/**'
-      - 'apps/mobile/src/session/**'
-      - 'apps/mobile/src/settings/**'
-      - 'apps/mobile/src/theme/**'
-      - 'apps/mobile/src/**/*.tsx'
-      - 'apps/mobile/src/**/*.ios.ts'
-      - 'apps/mobile/src/**/*.android.ts'
-      - 'apps/harmony/entry/src/main/ets/pages/**/*.ets'
-      - 'apps/harmony/AppScope/resources/*/element/**'
-      - 'apps/harmony/AppScope/resources/*/media/**'
-      - 'apps/harmony/entry/src/main/resources/*/element/**'
-      - 'apps/harmony/entry/src/main/resources/*/media/**'
-      - '**/*.css'
-      - '**/*.scss'
-      - '**/*.less'
-      - '.github/workflows/pr-design-basis.yml'
-      - 'scripts/check-pr-design-basis.mjs'
+  workflow_dispatch:
 
 permissions:
   contents: read

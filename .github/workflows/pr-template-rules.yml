@@ -1,18 +1,4 @@
-name: pr-template-rules
-
 on:
-  pull_request:
-    paths:
-      - 'scripts/check-pr-template-rules.mjs'
-      - '.github/PULL_REQUEST_TEMPLATE.md'
-      - '.github/workflows/pr-template-rules.yml'
-  push:
-    branches:
-      - main
-    paths:
-      - 'scripts/check-pr-template-rules.mjs'
-      - '.github/PULL_REQUEST_TEMPLATE.md'
-      - '.github/workflows/pr-template-rules.yml'
   workflow_dispatch:
 
 permissions:

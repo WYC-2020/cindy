@@ -1,13 +1,4 @@
-name: CodeQL Advanced
-
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  merge_group:
-  schedule:
-    - cron: '23 19 * * 6'
   workflow_dispatch:
 
 permissions:

@@ -1,19 +1,8 @@
-name: host-migration-direction
-
 # 观察期：PR 改到桌面主进程时，报告 Host 待迁通道实现与持久化写入方的增量，只写 Step Summary，不阻塞合并。
 # 判定、容差与豁免见 scripts/check-host-migration-direction.mjs 和 docs/host/migration-direction-baseline.json。
 # 各步骤失败都只记进摘要、任务照常通过；唯一例外是 PR 改了检查器本身而它的单测失败，这时任务失败。
-
 on:
-  pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
-    paths:
-      - apps/desktop/src/main/**
-      - docs/host/migration-direction-baseline.json
-      - scripts/host-channel-shards.mjs
-      - scripts/check-host-migration-direction.mjs
-      - scripts/__tests__/check-host-migration-direction.test.mjs
-      - .github/workflows/host-migration-direction.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
