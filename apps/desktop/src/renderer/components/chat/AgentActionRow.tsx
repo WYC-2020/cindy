@@ -52,7 +52,7 @@ import {
 } from '@/lib/agent-actions/diffStats';
 import { extractDisplayParam } from '@/lib/agent-actions/actionPresentation';
 import { SUPPORTED_IMAGE_EXTS, extractExt } from '@/lib/fileTypes';
-import { toLocalFileUrl, resolveToolFilePath } from '@/lib/localPathResolver';
+import { toLocalFileUrl, resolveToolPreviewPath } from '@/lib/localPathResolver';
 import { isBrowserOpenablePath } from '../../../shared/browserOpenableExts';
 import { isGhostCallToolName, isValidGhostId } from '../../../shared/ghost';
 import {
@@ -918,7 +918,7 @@ export function AgentActionRow({
     const activePath = readPreviewPath(activeDescriptor, activeMessage);
     if (activePath) {
       triggerRef.current = anchor;
-      const absPath = resolveToolFilePath(activePath, fileCtx.workingDir);
+      const absPath = resolveToolPreviewPath(activePath, fileCtx.workingDir);
       if (isImagePath(absPath)) {
         const src = rewriteToRemoteMediaOrigin(
           toLocalFileUrl(absPath),
@@ -960,7 +960,7 @@ export function AgentActionRow({
     [isInlineExpand, showFileFailure, descriptor, toolName, inp, t],
   );
 
-  const chipAbsolutePath = resolveToolFilePath(chipFilePath, fileCtx.workingDir);
+  const chipAbsolutePath = resolveToolPreviewPath(chipFilePath, fileCtx.workingDir);
   const fileChipMenu = useFileChipContextMenu({
     fileName: chipFilePath,
     getAbsPath: () => chipAbsolutePath,

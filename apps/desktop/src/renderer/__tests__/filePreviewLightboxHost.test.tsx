@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { createElement } from 'react';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -26,7 +27,9 @@ vi.mock('@/components/markdown/PlaintextEditor', async () => {
   };
 });
 vi.mock('@/components/chat/MarkdownRenderer', () => ({ MarkdownRenderer: () => <div /> }));
-vi.mock('@/components/chat/ImageLightbox', () => ({ ImageLightbox: () => null }));
+vi.mock('@/components/chat/ImageLightbox', () => ({
+  ImageLightbox: ({ src }: { src: string }) => createElement('div', { 'data-image-src': src }),
+}));
 vi.mock('@/cindy-brain/useInstalledGhosts', () => ({ useInstalledGhosts: () => [] }));
 vi.mock('@/components/chat/useFileChipContextMenu', () => ({
   useFileChipContextMenu: () => ({
@@ -88,10 +91,10 @@ const readTextFilePreview = vi.fn();
 const chatFetch = vi.fn();
 const readCached = vi.fn();
 
-function Harness({ message, result }: { message?: ChatMessage; result?: string }) {
+function Harness({ message, result, workingDir = WORKDIR }: { message?: ChatMessage; result?: string; workingDir?: string }) {
   return (
     <ChatSessionFileProvider
-      value={{ sessionId: SESSION_ID, workingDir: WORKDIR, origin: LOCAL_FILE_ORIGIN }}
+      value={{ sessionId: SESSION_ID, workingDir, origin: LOCAL_FILE_ORIGIN }}
     >
       <FilePreviewLightboxProvider>
         {message ? (
@@ -167,6 +170,20 @@ it.each(['click', 'Enter', ' '])('opens the structured ACP read target via %s', 
   else fireEvent.keyDown(button, { key });
   await waitFor(() => expect(screen.getByText('v1')).toBeTruthy());
   expect(readTextFilePreview).toHaveBeenCalledWith({ filePath: FILE_PATH });
+});
+
+it('opens a Windows drive URI ACP image read at its normalized local path', async () => {
+  const row = {
+    ...mkTool('acp-image', 'File /H:/repo/shot.png', {}),
+    acp: readAcpToolPresentation({ acpKind: 'read', acpLocations: [{ path: '/H:/repo/shot.png' }] }),
+  };
+  render(<Harness message={row} workingDir="H:/repo" />);
+  fireEvent.click(screen.getByRole('button'));
+  await waitFor(() =>
+    expect(document.querySelector('[data-image-src]')?.getAttribute('data-image-src')).toBe(
+      'xdt-file://local/?path=H%3A%2Frepo%2Fshot.png',
+    ),
+  );
 });
 
 it.each(['notes.txt', 'notes.txt ', ' notes.txt'])('reads the literal ACP filename "%s"', async name => {

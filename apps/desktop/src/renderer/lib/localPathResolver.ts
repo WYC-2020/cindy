@@ -154,6 +154,12 @@ export function resolveToolFilePath(rawPath: string, workingDir: string): string
   return resolveLocalPath(rawPath.replace(/^(?:\.[\\/]+)+/, ''), workingDir);
 }
 
+export function resolveToolPreviewPath(rawPath: string, workingDir: string): string {
+  if (!rawPath || !workingDir) return rawPath;
+  const normalized = isWindowsPathLike(workingDir) ? stripWindowsDriveUriSlash(rawPath) : rawPath;
+  return resolveToolFilePath(normalized, workingDir);
+}
+
 export type SmartResolveResult =
   | { status: 'unique'; absPath: string; kind?: 'file' | 'directory' }
   | { status: 'multiple'; candidates: string[] }

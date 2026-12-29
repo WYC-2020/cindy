@@ -26,6 +26,7 @@ import {
   resolveLocalPathSmart,
   resolveLocalPathSmartCached,
   resolveToolFilePath,
+  resolveToolPreviewPath,
   revalidateNegativeLocalPathSmart,
   toFileUrl,
   toLocalFileUrl,
@@ -285,6 +286,22 @@ describe('resolveToolFilePath (agent tool-input path absolutizer)', () => {
   it('returns the raw path unchanged when workingDir is empty (outside chat stream)', () => {
     expect(resolveToolFilePath('src/a.ts', '')).toBe('src/a.ts');
     expect(resolveToolFilePath('', 'C:\\proj')).toBe('');
+  });
+});
+
+describe('resolveToolPreviewPath', () => {
+  it('normalizes Windows drive URI tool paths before resolving previews', () => {
+    expect(resolveToolPreviewPath('/H:/repo/shot.png', 'H:/repo')).toBe('H:/repo/shot.png');
+    expect(resolveToolPreviewPath('/H:\\repo\\shot.png', 'H:/repo')).toBe('H:\\repo\\shot.png');
+    expect(resolveToolPreviewPath('/H:', 'H:/repo')).toBe('H:/');
+  });
+
+  it('keeps literal drive-shaped paths when the working directory is POSIX', () => {
+    expect(resolveToolPreviewPath('/H:/repo/shot.png', '/repo')).toBe('/H:/repo/shot.png');
+  });
+
+  it('resolves relative tool paths against the working directory', () => {
+    expect(resolveToolPreviewPath('shot.png', 'H:\\repo')).toBe('H:\\repo\\shot.png');
   });
 });
 
