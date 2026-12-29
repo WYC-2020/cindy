@@ -1,0 +1,78 @@
+name: Desktop Build & Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish as GitHub Release'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  NODE_OPTIONS: '--max-old-space-size=8192'
+
+jobs:
+  build-windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build & package (Windows NSIS installer + portable)
+        run: pnpm --filter desktop make
+        env:
+          CINDY_WIN_SIGN_CMD: ''
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-build
+          path: |
+            apps/desktop/out/**/*.exe
+            apps/desktop/out/**/*.zip
+          if-no-files-found: error
+
+  publish:
+    name: Publish Release
+    needs: [build-windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release == true
+
+    steps:
+      - name: Download Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-x64-build
+          path: artifacts/windows/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-${{ github.sha }}
+          name: Desktop build ${{ github.ref_name }}@${{ github.sha }}
+          files: artifacts/windows/**/*
+          generate_release_notes: true
+          draft: false
+          prerelease: false
