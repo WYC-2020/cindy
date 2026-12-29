@@ -23117,9 +23117,12 @@
         "createdByRemoteTaskNamed": "{{device}} 上差事「{{title}}」所立"
       },
       "fileTree": {
-        "toggleFileTree": null,
-        "pathCopied": null,
-        "copyFailed": null
+        "openFilePage": "阅项目之卷",
+        "backToTasks": "返诸差事",
+        "insertMention": "引入于输入框",
+        "pageHint": "点卷即引入输入框 · 右键可阅其余",
+        "pathCopied": "卷路径已录于剪贴板",
+        "copyFailed": "录卷路径未成"
       }
     },
     "rename": {

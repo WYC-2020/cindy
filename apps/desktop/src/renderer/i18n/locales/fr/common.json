@@ -23595,7 +23595,10 @@
         "createdByRemoteTaskNamed": "Ouverte par « {{title}} » sur {{device}}"
       },
       "fileTree": {
-        "toggleFileTree": "Basculer l'arborescence",
+        "openFilePage": "Parcourir les fichiers du projet",
+        "backToTasks": "Toutes les tâches",
+        "insertMention": "Référencer dans la saisie",
+        "pageHint": "Cliquez sur un fichier pour le référencer dans la saisie · Clic droit pour plus",
         "pathCopied": "Chemin du fichier copié dans le presse-papiers",
         "copyFailed": "Impossible de copier le chemin du fichier"
       }

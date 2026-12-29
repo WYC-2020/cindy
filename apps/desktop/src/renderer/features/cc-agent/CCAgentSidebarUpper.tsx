@@ -220,6 +220,7 @@ import {
   subscribeProjectImportCompletion,
 } from './lib/projectImportStore';
 import { ProjectNode as ProjectNodeView } from './sidebar/sections/ProjectNode';
+import { ProjectFileSidebarPage } from './sidebar/ProjectFileSidebarPage';
 import { compareDialogueSessions, type DialogueSortBy } from './sidebar/sections/DialogueSection';
 import { hasSettledOnlineDeviceSection } from './lib/mainListModel';
 import { sidebarPriorityContext, useRemoteActiveWorkerLinks, useRemoteSidebarWaitingRows, useSidebarRunningActivity } from './lib/sidebarPriorityContext';
@@ -1778,6 +1779,16 @@ function ExpandedView({
   );
 
   const sidebarScrollRef = useRef<HTMLDivElement>(null);
+  const [filePageProjectKey, setFilePageProjectKey] = useState<string | null>(null);
+  const filePageScrollTopRef = useRef(0);
+  const filePageProject = useMemo(
+    () =>
+      filePageProjectKey
+        ? (projectUniverse.projects.find((project) => project.projectKey === filePageProjectKey) ??
+          null)
+        : null,
+    [filePageProjectKey, projectUniverse.projects],
+  );
 
   useEffect(
     () =>
@@ -2335,6 +2346,19 @@ function ExpandedView({
   });
   const [topFade, setTopFade] = useState(false);
   const searchActive = Boolean(search.trimmed);
+  const filePageActive = filePageProject !== null && !searchActive;
+  const prevFilePageActiveRef = useRef(false);
+  useLayoutEffect(() => {
+    const wasActive = prevFilePageActiveRef.current;
+    prevFilePageActiveRef.current = filePageActive;
+    if (wasActive && !filePageActive && !searchActive) {
+      const el = sidebarScrollRef.current;
+      if (el) el.scrollTop = filePageScrollTopRef.current;
+    }
+  }, [filePageActive, searchActive]);
+  useEffect(() => {
+    if (filePageProjectKey && !filePageProject) setFilePageProjectKey(null);
+  }, [filePageProjectKey, filePageProject]);
   const sessionLocation = useMemo(
     () => taskListMode === 'tasks' && !searchActive
       ? findSidebarSessionLocation(activeSessionId, viewedSessionDeviceId, {
@@ -2905,6 +2929,15 @@ function ExpandedView({
       const href = projectFilesRoute(project, activeSessionId, candidates, projectKeyScope);
       if (href) navigate(href);
       else toast.warning(t('ccAgent.sidebar.browseEmpty'));
+    });
+
+  const handleOpenProjectFiles = useStableCallback((project: ProjectNode) => {
+      filePageScrollTopRef.current = sidebarScrollRef.current?.scrollTop ?? 0;
+      setFilePageProjectKey(project.projectKey);
+    });
+
+  const handleCloseProjectFiles = useStableCallback(() => {
+      setFilePageProjectKey(null);
     });
 
   const handleRename = useStableCallback(
@@ -3821,6 +3854,7 @@ function ExpandedView({
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div
           ref={sidebarScrollRef}
+          hidden={filePageActive}
           data-sidebar-locating={locating ? '' : undefined}
           className={cn('flex flex-col gap-2 pt-0 pb-4 overflow-y-auto flex-1', locating && '[--motion-base:0ms]')}
           onContextMenu={handleSidebarBlankContextMenu}
@@ -3828,6 +3862,7 @@ function ExpandedView({
             {
               scrollbarGutter: 'stable',
               overflowAnchor: 'none',
+              ...(filePageActive ? { display: 'none' } : null),
               ...(topFade && !search.trimmed
                 ? {
                     maskImage: 'linear-gradient(to bottom, transparent 0, black 24px)',
@@ -3999,6 +4034,7 @@ function ExpandedView({
                       onOpenConversationSearch={handleOpenConversationSearch}
                       onOpenInExplorer={handleOpenInExplorer}
                       onBrowseFiles={handleBrowseFiles}
+                      onOpenProjectFiles={handleOpenProjectFiles}
                       onArchiveAll={handleArchiveAllInProject}
                     />
                   )}
@@ -4068,6 +4104,7 @@ function ExpandedView({
                   onOpenConversationSearch={handleOpenConversationSearch}
                   onOpenInExplorer={handleOpenInExplorer}
                   onBrowseFiles={handleBrowseFiles}
+                  onOpenProjectFiles={handleOpenProjectFiles}
                   onArchiveAll={handleArchiveAllInProject}
                   onSearchDialogues={handleSearchDialogues}
                   onArchiveAllDialogues={handleArchiveAllDialogues}
@@ -4079,6 +4116,13 @@ function ExpandedView({
             )}
           </div>
         </div>
+        {filePageActive && filePageProject && (
+          <ProjectFileSidebarPage
+            key={filePageProject.projectKey}
+            project={filePageProject}
+            onBack={handleCloseProjectFiles}
+          />
+        )}
       </div>
 
       <SidebarFilterPopover

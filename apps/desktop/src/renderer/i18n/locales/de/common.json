@@ -23294,7 +23294,10 @@
         "createdByRemoteTaskNamed": "Von „{{title}}“ auf {{device}} geöffnet"
       },
       "fileTree": {
-        "toggleFileTree": "Dateibaum umschalten",
+        "openFilePage": "Projektdateien durchsuchen",
+        "backToTasks": "Alle Aufgaben",
+        "insertMention": "Im Eingabefeld referenzieren",
+        "pageHint": "Datei anklicken, um sie im Eingabefeld zu referenzieren · Rechtsklick für mehr",
         "pathCopied": "Dateipfad in die Zwischenablage kopiert",
         "copyFailed": "Dateipfad kopieren fehlgeschlagen"
       }

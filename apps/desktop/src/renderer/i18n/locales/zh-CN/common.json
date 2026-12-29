@@ -23117,7 +23117,10 @@
         "createdByRemoteTaskNamed": "由 {{device}} 上的任务「{{title}}」创建"
       },
       "fileTree": {
-        "toggleFileTree": "展开文件树",
+        "openFilePage": "浏览项目文件",
+        "backToTasks": "全部任务",
+        "insertMention": "引用到输入框",
+        "pageHint": "单击文件引用到输入框 · 右键查看更多",
         "pathCopied": "文件路径已复制到剪贴板",
         "copyFailed": "复制文件路径失败"
       }

@@ -251,6 +251,7 @@ export interface ProjectsSectionProps {
   onOpenConversationSearch: (project: ProjectNodeData) => void;
   onOpenInExplorer: (workingDir: string) => void;
   onBrowseFiles: (project: ProjectNodeData) => void;
+  onOpenProjectFiles?: (project: ProjectNodeData) => void;
   onArchiveAll: (project: ProjectNodeData) => void;
   onSearchDialogues: (sessions: readonly Session[]) => void;
   onArchiveAllDialogues: (sessions: readonly Session[]) => void;
@@ -312,6 +313,7 @@ export function ProjectsSection({
   onOpenConversationSearch,
   onOpenInExplorer,
   onBrowseFiles,
+  onOpenProjectFiles,
   onArchiveAll,
   onSearchDialogues,
   onArchiveAllDialogues,
@@ -1174,6 +1176,7 @@ export function ProjectsSection({
         onOpenConversationSearch={onOpenConversationSearch}
         onOpenInExplorer={onOpenInExplorer}
         onBrowseFiles={onBrowseFiles}
+        onOpenProjectFiles={onOpenProjectFiles}
         onArchiveAll={onArchiveAll}
       />
     );

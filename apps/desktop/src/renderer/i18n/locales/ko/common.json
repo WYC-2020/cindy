@@ -23117,7 +23117,10 @@
         "createdByRemoteTaskNamed": "{{device}}의 「{{title}}」 작업에서 생성됨"
       },
       "fileTree": {
-        "toggleFileTree": "파일 트리 전환",
+        "openFilePage": "프로젝트 파일 찾아보기",
+        "backToTasks": "모든 작업",
+        "insertMention": "입력창에 참조",
+        "pageHint": "파일을 클릭해 입력창에 참조 · 마우스 오른쪽 클릭으로 더 보기",
         "pathCopied": "파일 경로가 클립보드에 복사되었습니다",
         "copyFailed": "파일 경로 복사 실패"
       }

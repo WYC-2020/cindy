@@ -87,6 +87,7 @@ import { usePendingAlertAttention } from '@/hooks/usePendingAlertAttention';
 import { SessionNotificationProvider } from '@/features/cc-agent/SessionNotificationProvider';
 import { OwnedSharedTasksProvider } from '@/features/device-link/OwnedSharedTasksProvider';
 import { FeatureSidebarSlotProvider } from '@/features/feature-context';
+import { ComposerEditorProvider } from '@/components/new-chat/ComposerEditorContext';
 import { useAppShortcut } from '@/hooks/useAppShortcut';
 import {
   dispatchDesktopShortcutCommand,
@@ -2234,9 +2235,10 @@ function MainLayoutContent() {
   ]);
 
   return (
-    <FeatureSidebarSlotProvider
-      isCollapsed={sidebarPeek.isPeekVisible ? false : isSidebarCollapsed || isRailMode}
-    >
+    <ComposerEditorProvider>
+      <FeatureSidebarSlotProvider
+        isCollapsed={sidebarPeek.isPeekVisible ? false : isSidebarCollapsed || isRailMode}
+      >
       <CompanionShortcutBindings />
       <FirstRunGuideHost />
       {!isSecondaryWindow() && <PrimaryWindowAgentIslandRemoteSync />}
@@ -2576,6 +2578,7 @@ function MainLayoutContent() {
         </Suspense>
       )}
       {taskInboxIntro}
-    </FeatureSidebarSlotProvider>
+      </FeatureSidebarSlotProvider>
+    </ComposerEditorProvider>
   );
 }

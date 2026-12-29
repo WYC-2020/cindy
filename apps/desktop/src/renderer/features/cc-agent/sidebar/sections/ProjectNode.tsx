@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Archive,
   ArchiveRestore,
@@ -9,6 +9,7 @@ import {
   EllipsisVertical,
   Folder,
   FolderOpen,
+  FolderTree,
   GitBranch,
   Link2,
   PanelLeft,
@@ -62,12 +63,6 @@ import {
 } from '@cindy/maker-shared/project-alias-sync';
 import { toggleProjectNotificationsMuted, useProjectInfo } from '../../hooks/useProjectInfo';
 import { projectHostKey } from '../ProjectSettingsDialog';
-import { ProjectFileTree } from '../ProjectFileTree';
-import {
-  isProjectFileTreeExpanded,
-  toggleProjectFileTree,
-  subscribeProjectFileTree,
-} from '../projectFileTreeStore';
 
 const log = createLogger('ProjectNode');
 const PROJECT_MENU_ICON_CLASS = 'size-4 shrink-0 text-muted-foreground';
@@ -110,6 +105,7 @@ export interface ProjectNodeProps {
   onOpenConversationSearch: (project: ProjectNodeData) => void;
   onOpenInExplorer: (workingDir: string) => void;
   onBrowseFiles: (project: ProjectNodeData) => void;
+  onOpenProjectFiles?: (project: ProjectNodeData) => void;
   onArchiveAll: (project: ProjectNodeData) => void;
 }
 
@@ -151,17 +147,9 @@ export const ProjectNode = memo(function ProjectNode({
   onOpenConversationSearch,
   onOpenInExplorer,
   onBrowseFiles,
+  onOpenProjectFiles,
   onArchiveAll,
 }: ProjectNodeProps) {
-  const fileTreeExpanded = useSyncExternalStore(
-    useCallback(
-      (cb) => subscribeProjectFileTree(cb),
-      [],
-    ),
-    () => isProjectFileTreeExpanded(project.projectKey),
-    () => isProjectFileTreeExpanded(project.projectKey),
-  );
-
   return (
     <div
       data-project-working-dir={project.projectKey}
@@ -176,8 +164,6 @@ export const ProjectNode = memo(function ProjectNode({
         hideRemoteMachineLabel={hideRemoteMachineLabel}
         lamp={lamp}
         sessionVariant={sessionVariant}
-        fileTreeExpanded={fileTreeExpanded}
-        onToggleFileTree={() => toggleProjectFileTree(project.projectKey)}
         onToggle={onToggle}
         onSettings={onSettings}
         onRenameProject={onRenameProject}
@@ -185,20 +171,9 @@ export const ProjectNode = memo(function ProjectNode({
         onOpenConversationSearch={onOpenConversationSearch}
         onOpenInExplorer={onOpenInExplorer}
         onBrowseFiles={onBrowseFiles}
+        onOpenProjectFiles={onOpenProjectFiles}
         onArchiveAll={onArchiveAll}
       />
-
-      {fileTreeExpanded && project.scope === 'local' && (
-        <div className="mx-2 mb-1 overflow-hidden rounded-lg border border-sidebar-border/50">
-          <div className="h-48">
-            <ProjectFileTree
-              workdir={project.workingDir}
-              remoteHostId={project.remoteHostId ?? null}
-              deviceId={project.deviceLinkDeviceId ?? null}
-            />
-          </div>
-        </div>
-      )}
 
       <SectionCollapse collapsed={isCollapsed} data-no-drag>
         <div className="flex flex-col gap-0.5 pt-0.5">
@@ -403,11 +378,9 @@ type ProjectHeaderProps = Pick<
   | 'onOpenConversationSearch'
   | 'onOpenInExplorer'
   | 'onBrowseFiles'
+  | 'onOpenProjectFiles'
   | 'onArchiveAll'
-> & {
-  fileTreeExpanded: boolean;
-  onToggleFileTree: () => void;
-};
+>;
 
 type ProjectRenamePhase = 'idle' | 'editing' | 'saving';
 
@@ -419,8 +392,6 @@ const ProjectHeader = memo(function ProjectHeader({
   collapsedAttentionTone = null,
   hideRemoteMachineLabel = false,
   sessionVariant = 'text',
-  fileTreeExpanded,
-  onToggleFileTree,
   onToggle,
   onSettings,
   onRenameProject,
@@ -428,6 +399,7 @@ const ProjectHeader = memo(function ProjectHeader({
   onOpenConversationSearch,
   onOpenInExplorer,
   onBrowseFiles,
+  onOpenProjectFiles,
   onArchiveAll,
 }: ProjectHeaderProps) {
   const FolderIcon = isCollapsed ? Folder : FolderOpen;
@@ -661,17 +633,12 @@ const ProjectHeader = memo(function ProjectHeader({
                     : 'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100',
                 )}
               >
-                {!isRemote && (
+                {!isRemote && onOpenProjectFiles && (
                   <ProjectAction
-                    label={t('ccAgent.sidebar.fileTree.toggleFileTree')}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onToggleFileTree();
-                    }}
+                    label={t('ccAgent.sidebar.fileTree.openFilePage')}
+                    onClick={() => onOpenProjectFiles(project)}
                   >
-                    <PanelLeft size={14} strokeWidth={2} className={cn(
-                      fileTreeExpanded ? 'text-foreground' : 'text-sidebar-action-icon',
-                    )} />
+                    <FolderTree size={14} strokeWidth={2} className="text-sidebar-action-icon" />
                   </ProjectAction>
                 )}
                 <ProjectAction
@@ -731,6 +698,7 @@ const ProjectHeader = memo(function ProjectHeader({
             onCreateInProject={handleCreateInProject}
             onOpenConversationSearch={onOpenConversationSearch}
             onBrowseFiles={onBrowseFiles}
+            onOpenProjectFiles={onOpenProjectFiles}
             onOpenInExplorer={onOpenInExplorer}
             onArchiveAll={onArchiveAll}
           />
@@ -747,6 +715,7 @@ type ProjectMenuProps = Pick<
   | 'onCreateInProject'
   | 'onOpenConversationSearch'
   | 'onBrowseFiles'
+  | 'onOpenProjectFiles'
   | 'onOpenInExplorer'
   | 'onArchiveAll'
   | 'onSettings'
@@ -759,6 +728,7 @@ export function ProjectMenuItems({
   onCreateInProject,
   onOpenConversationSearch,
   onBrowseFiles,
+  onOpenProjectFiles,
   onOpenInExplorer,
   onArchiveAll: handleArchiveAll,
 }: ProjectMenuProps) {
@@ -857,6 +827,15 @@ export function ProjectMenuItems({
         <PanelLeft aria-hidden="true" className={PROJECT_MENU_ICON_CLASS} />
         {t('ccAgent.sidebar.projectAction.showFiles')}
       </DropdownMenuItem>
+      {!isRemote && onOpenProjectFiles && (
+        <DropdownMenuItem
+          className={MENU_ITEM_CLASS}
+          onSelect={() => onOpenProjectFiles(project)}
+        >
+          <FolderTree aria-hidden="true" className={PROJECT_MENU_ICON_CLASS} />
+          {t('ccAgent.sidebar.fileTree.openFilePage')}
+        </DropdownMenuItem>
+      )}
       {!isRemote && (
         <DropdownMenuItem onSelect={() => onOpenInExplorer(project.workingDir)} className={MENU_ITEM_CLASS}>
           <FolderOpen aria-hidden="true" className={PROJECT_MENU_ICON_CLASS} />

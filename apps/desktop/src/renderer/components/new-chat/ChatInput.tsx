@@ -562,6 +562,7 @@ import { resolveOwnComposerHtml } from '@/lib/composerClipboardOrigin';
 import { COMPOSER_MENTION_MIME, decodeComposerMentionPayload } from '@/lib/composerMentionDrag';
 import { createWorkLouderCodexVoiceGesture } from '@/lib/workLouderCodexVoiceGesture';
 import { appendMentionChip } from './mentionChipInsertion';
+import { useRegisterEditor } from './ComposerEditorContext';
 import { getSessionDeviceId } from '@/features/device-link/remoteProjectsStore';
 import { readSessionProviderGroup } from '@/features/provider-group/sessionProviderGroup';
 import { providersSettingsPath } from '@/features/provider-share/providerShareNavigation';
@@ -2761,6 +2762,7 @@ export function ChatInput({
   );
 
   const editorRef = useRef<Editor | null>(null);
+  useRegisterEditor(editor);
   useEffect(() => storageKey && editor
     ? registerPluginUiDraftEditor(storageKey, editor, () => composerMutationLockedRef.current)
     : undefined, [storageKey, editor]);

@@ -23218,7 +23218,10 @@
         "createdByRemoteTaskNamed": "Dibuka oleh “{{title}}” di {{device}}"
       },
       "fileTree": {
-        "toggleFileTree": "Beralih pohon berkas",
+        "openFilePage": "Jelajahi berkas proyek",
+        "backToTasks": "Semua tugas",
+        "insertMention": "Rujuk di kolom input",
+        "pageHint": "Klik berkas untuk merujuknya di kolom input · Klik kanan untuk lainnya",
         "pathCopied": "Jalur berkas disalin ke papan klip",
         "copyFailed": "Gagal menyalin jalur berkas"
       }

@@ -23595,7 +23595,10 @@
         "createdByRemoteTaskNamed": "Abierta por «{{title}}» en {{device}}"
       },
       "fileTree": {
-        "toggleFileTree": "Alternar árbol de archivos",
+        "openFilePage": "Examinar archivos del proyecto",
+        "backToTasks": "Todas las tareas",
+        "insertMention": "Referenciar en el cuadro de texto",
+        "pageHint": "Haz clic en un archivo para referenciarlo en el cuadro de texto · Clic derecho para más",
         "pathCopied": "Ruta del archivo copiada al portapapeles",
         "copyFailed": "Error al copiar la ruta del archivo"
       }

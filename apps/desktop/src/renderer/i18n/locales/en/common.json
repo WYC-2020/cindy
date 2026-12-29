@@ -23292,7 +23292,10 @@
         "createdByRemoteTaskNamed": "Opened by “{{title}}” on {{device}}"
       },
       "fileTree": {
-        "toggleFileTree": "Toggle File Tree",
+        "openFilePage": "Browse project files",
+        "backToTasks": "All sessions",
+        "insertMention": "Reference in input",
+        "pageHint": "Click a file to reference it in the input · Right-click for more",
         "pathCopied": "File path copied to clipboard",
         "copyFailed": "Failed to copy file path"
       }

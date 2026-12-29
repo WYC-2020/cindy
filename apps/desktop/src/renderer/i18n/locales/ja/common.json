@@ -23117,7 +23117,10 @@
         "createdByRemoteTaskNamed": "{{device}} 上のタスク「{{title}}」から作成"
       },
       "fileTree": {
-        "toggleFileTree": "ファイルツリーを切り替え",
+        "openFilePage": "プロジェクトのファイルを参照",
+        "backToTasks": "すべてのタスク",
+        "insertMention": "入力欄で参照",
+        "pageHint": "ファイルをクリックして入力欄で参照 · 右クリックでその他",
         "pathCopied": "ファイルパスをクリップボードにコピーしました",
         "copyFailed": "ファイルパスのコピーに失敗しました"
       }

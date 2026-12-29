@@ -14,6 +14,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { defaultRangeExtractor, useVirtualizer, type Range } from '@tanstack/react-virtual';
 import {
+  AtSign,
   ChevronDown,
   ChevronRight,
   Clipboard,
@@ -80,6 +81,7 @@ export interface FileTreeViewProps {
   onNewFile?: (parentRel: string) => void;
   onNewFolder?: (parentRel: string) => void;
   onDeleteFile?: (entry: DirEntry) => void;
+  onInsertMention?: (entry: DirEntry) => void;
   onCopyFilePath?: (entry: DirEntry) => void;
   onRevealInFolder?: (entry: DirEntry) => void;
   onOpenInFileBrowser?: (entry: DirEntry) => void;
@@ -161,6 +163,7 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
     onNewFile,
     onNewFolder,
     onDeleteFile,
+    onInsertMention,
     onCopyFilePath,
     onRevealInFolder,
     onOpenInFileBrowser,
@@ -197,6 +200,7 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
     return Boolean(
       onOpenInFileBrowser ||
         canOpenEntryInSidebarBrowser(entry) ||
+        onInsertMention ||
         onCopyFilePath ||
         onRename ||
         onRevealInFolder ||
@@ -390,6 +394,17 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
           },
         });
       }
+      if (onInsertMention) {
+        actions.push({
+          key: 'insert-mention',
+          icon: AtSign,
+          label: t('ccAgent.sidebar.fileTree.insertMention'),
+          onSelect: () => {
+            close();
+            onInsertMention(entry);
+          },
+        });
+      }
       if (onCopyFilePath) {
         actions.push({
           key: 'copy-path',
@@ -454,6 +469,7 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
     menu,
     onCopyFilePath,
     onDeleteFile,
+    onInsertMention,
     onNewFile,
     onNewFolder,
     onOpenInBrowser,
@@ -541,6 +557,8 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
                   onToggleFolder={tree.toggleFolder}
                   onSelectFile={onSelectFile}
                   onSelectFolder={onSelectFolder}
+                  onInsertMention={onInsertMention}
+                  onCopyFilePath={onCopyFilePath}
                   onPreviewImage={onPreviewImage}
                   onContextMenu={handleRowContextMenu}
                 />
@@ -614,6 +632,8 @@ interface FileTreeRowProps {
   onToggleFolder: (relPath: string) => void;
   onSelectFile: (relPath: string) => void;
   onSelectFolder?: (relPath: string) => void;
+  onInsertMention?: (entry: DirEntry) => void;
+  onCopyFilePath?: (entry: DirEntry) => void;
   onPreviewImage?: (entry: DirEntry) => void;
   onContextMenu: (entry: DirEntry, e: React.MouseEvent<HTMLDivElement>) => void;
 }
@@ -627,6 +647,8 @@ const FileTreeRow = memo(function FileTreeRow({
   onToggleFolder,
   onSelectFolder,
   onSelectFile,
+  onInsertMention,
+  onCopyFilePath,
   onPreviewImage,
   onContextMenu,
 }: FileTreeRowProps) {
@@ -637,6 +659,21 @@ const FileTreeRow = memo(function FileTreeRow({
   const showLoadingChevron = useDelayedFlag(loading && isFolder);
   const Chev = expanded ? ChevronDown : ChevronRight;
   const Icon = isFolder ? pickFolderIcon(expanded) : pickFileIcon(entry.name);
+  const rowActionClass = cn(
+    'pointer-events-none flex size-5 shrink-0 select-none items-center justify-center rounded-full opacity-0',
+    'transition-[color,background-color,opacity] duration-[var(--motion-fast)] active:scale-[0.98]',
+    'group-hover/file-row:pointer-events-auto group-hover/file-row:opacity-100',
+    'group-focus-within/file-row:pointer-events-auto group-focus-within/file-row:opacity-100',
+    'focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)]',
+    selected
+      ? 'text-sidebar-item-active-foreground'
+      : 'text-sidebar-action-icon hover:bg-sidebar-item-hover hover:text-foreground',
+  );
+  const copyPathLabel = t(
+    isFolder
+      ? 'ccAgent.workdirBrowse.treeMenu.copyFolderPath'
+      : 'ccAgent.workdirBrowse.treeMenu.copyFilePath',
+  );
 
   const disclosure = showLoadingChevron
     ? <Spinner size={12} strokeWidth={2} className="text-[var(--cmd-palette-item-meta)]" />
@@ -721,6 +758,36 @@ const FileTreeRow = memo(function FileTreeRow({
         />
         <span className="min-w-0 flex-1 truncate">{entry.name}</span>
       </button>
+      {!isFolder && onInsertMention ? (
+        <Tip text={t('ccAgent.sidebar.fileTree.insertMention')} side="left">
+          <button
+            type="button"
+            aria-label={t('ccAgent.sidebar.fileTree.insertMention')}
+            onClick={(event) => {
+              event.stopPropagation();
+              onInsertMention(entry);
+            }}
+            className={rowActionClass}
+          >
+            <AtSign size={13} strokeWidth={1.9} />
+          </button>
+        </Tip>
+      ) : null}
+      {onCopyFilePath ? (
+        <Tip text={copyPathLabel} side="left">
+          <button
+            type="button"
+            aria-label={copyPathLabel}
+            onClick={(event) => {
+              event.stopPropagation();
+              onCopyFilePath(entry);
+            }}
+            className={rowActionClass}
+          >
+            <Clipboard size={13} strokeWidth={1.9} />
+          </button>
+        </Tip>
+      ) : null}
       {canPreviewImage ? (
         <Tip text={t('ccAgent.workdirBrowse.imagePreview.viewLarge')} side="left">
           <button
@@ -730,16 +797,7 @@ const FileTreeRow = memo(function FileTreeRow({
               event.stopPropagation();
               onPreviewImage?.(entry);
             }}
-            className={cn(
-              'pointer-events-none flex size-5 shrink-0 select-none items-center justify-center rounded-full opacity-0',
-              'transition-[color,background-color,opacity] duration-[var(--motion-fast)] active:scale-[0.98]',
-              'group-hover/file-row:pointer-events-auto group-hover/file-row:opacity-100',
-              'group-focus-within/file-row:pointer-events-auto group-focus-within/file-row:opacity-100',
-              'focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)]',
-              selected
-                ? 'text-sidebar-item-active-foreground'
-                : 'text-sidebar-action-icon hover:bg-sidebar-item-hover hover:text-foreground',
-            )}
+            className={rowActionClass}
           >
             <Eye size={14} strokeWidth={1.75} />
           </button>
