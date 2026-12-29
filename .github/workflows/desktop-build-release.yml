@@ -3,6 +3,17 @@ name: Desktop Build & Release
 on:
   workflow_dispatch:
     inputs:
+      version:
+        description: 'Version (x.y.z, e.g. 0.1.0)'
+        type: string
+        required: true
+      region:
+        description: 'Region'
+        type: choice
+        default: global
+        options:
+          - global
+          - cn
       publish_release:
         description: 'Publish as GitHub Release'
         type: boolean
@@ -18,9 +29,19 @@ jobs:
   build-windows:
     name: Windows (x64)
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
+      - name: Validate version
+        shell: bash
+        env:
+          DESKTOP_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$DESKTOP_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || [[ "$DESKTOP_VERSION" == "0.0.0" ]]; then
+            echo "::error::Invalid version '$DESKTOP_VERSION'; expected x.y.z and not 0.0.0"
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -39,16 +60,18 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build & package (Windows NSIS installer + portable)
-        run: pnpm --filter desktop build
+      - name: Build & package (versioned Windows package)
+        run: pnpm --filter desktop package:ci build
         env:
-          CINDY_WIN_SIGN_CMD: ''
+          DESKTOP_TARGET: win32-x64
+          DESKTOP_REGION: ${{ inputs.region }}
+          DESKTOP_VERSION: ${{ inputs.version }}
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: windows-x64-build
-          path: apps/desktop/out/make/**/*.exe
+          name: windows-x64-${{ inputs.version }}-${{ inputs.region }}
+          path: ${{ runner.temp }}/desktop-package/**
           if-no-files-found: error
 
   publish:
@@ -62,15 +85,19 @@ jobs:
       - name: Download Windows build
         uses: actions/download-artifact@v4
         with:
-          name: windows-x64-build
+          name: windows-x64-${{ inputs.version }}-${{ inputs.region }}
           path: artifacts/windows/
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: release-${{ github.sha }}
-          name: Desktop build ${{ github.ref_name }}@${{ github.sha }}
-          files: artifacts/windows/**/*
+          tag_name: v${{ inputs.version }}-${{ inputs.region }}
+          name: Cindy ${{ inputs.version }} (${{ inputs.region }})
+          files: |
+            artifacts/windows/cindy-*-Setup.exe
+            artifacts/windows/cindy-*-hotfix.zip
+            artifacts/windows/*.build-info.json
+            artifacts/windows/SHA256SUMS
           generate_release_notes: true
           draft: false
           prerelease: false
