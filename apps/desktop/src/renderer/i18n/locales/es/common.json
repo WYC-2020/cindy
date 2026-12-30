@@ -23624,7 +23624,8 @@
         "insertMention": "Referenciar en el cuadro de texto",
         "pageHint": "Haz clic en un archivo para referenciarlo en el cuadro de texto · Clic derecho para más",
         "pathCopied": "Ruta del archivo copiada al portapapeles",
-        "copyFailed": "Error al copiar la ruta del archivo"
+        "copyFailed": "Error al copiar la ruta del archivo",
+        "nameCopied": "Nombre copiado al portapapeles"
       }
     },
     "rename": {
@@ -23919,8 +23920,11 @@
         "rename": "Cambiar nombre",
         "openInFileBrowser": "Abrir en el explorador de archivos",
         "showInFolder": "Mostrar en carpeta",
-        "copyFilePath": "Copiar ruta del archivo",
-        "copyFolderPath": "Copiar ruta de la carpeta",
+        "copyFilePath": "Copiar ruta completa",
+        "copyFolderPath": "Copiar ruta completa",
+        "copyRelativePath": "Copiar ruta relativa",
+        "copyFileName": "Copiar nombre del archivo",
+        "copyFolderName": "Copiar nombre de la carpeta",
         "deleteFile": "Eliminar archivo"
       },
       "searchPanel": {
@@ -23957,6 +23961,7 @@
       "renameFailed": "Error al cambiar el nombre: {{message}}",
       "pathCopied": "Ruta copiada",
       "copyFailed": "No se pudo copiar; copia manualmente",
+      "nameCopied": "Nombre copiado",
       "tabClose": "Cerrar {{name}}",
       "tabMenu": {
         "copyPath": "Copiar ruta",

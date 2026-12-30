@@ -23146,7 +23146,8 @@
         "insertMention": "引入於輸入框",
         "pageHint": "點卷即引入輸入框 · 右鍵可閱其餘",
         "pathCopied": "卷路徑已錄於剪貼簿",
-        "copyFailed": "錄卷路徑未成"
+        "copyFailed": "錄卷路徑未成",
+        "nameCopied": "名已錄於剪貼簿"
       }
     },
     "rename": {
@@ -23441,8 +23442,11 @@
         "rename": "易名",
         "openInFileBrowser": "於卷瀏覽器覽之",
         "showInFolder": "於卷匣中示之",
-        "copyFilePath": "錄卷路徑",
-        "copyFolderPath": "錄卷匣路徑",
+        "copyFilePath": "錄全路徑",
+        "copyFolderPath": "錄全路徑",
+        "copyRelativePath": "錄相對路徑",
+        "copyFileName": "錄卷名",
+        "copyFolderName": "錄卷匣名",
         "deleteFile": "刪卷"
       },
       "searchPanel": {
@@ -23477,6 +23481,7 @@
       "renameFailed": "易名未成：{{message}}",
       "pathCopied": "已錄路徑",
       "copyFailed": "錄之未成，請親手錄之",
+      "nameCopied": "名已錄",
       "tabClose": "闔 {{name}}",
       "tabMenu": {
         "copyPath": "錄路徑",

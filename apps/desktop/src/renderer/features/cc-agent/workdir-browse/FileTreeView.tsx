@@ -18,6 +18,8 @@ import {
   ChevronDown,
   ChevronRight,
   Clipboard,
+  ClipboardCopy,
+  Copy,
   File,
   Globe,
   FilePlus,
@@ -83,6 +85,8 @@ export interface FileTreeViewProps {
   onDeleteFile?: (entry: DirEntry) => void;
   onInsertMention?: (entry: DirEntry) => void;
   onCopyFilePath?: (entry: DirEntry) => void;
+  onCopyRelativePath?: (entry: DirEntry) => void;
+  onCopyEntryName?: (entry: DirEntry) => void;
   onRevealInFolder?: (entry: DirEntry) => void;
   onOpenInFileBrowser?: (entry: DirEntry) => void;
   onOpenInSidebarBrowser?: (entry: DirEntry) => void;
@@ -165,6 +169,8 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
     onDeleteFile,
     onInsertMention,
     onCopyFilePath,
+    onCopyRelativePath,
+    onCopyEntryName,
     onRevealInFolder,
     onOpenInFileBrowser,
     onOpenInSidebarBrowser,
@@ -194,7 +200,14 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
   const hasContextActions = (entry: DirEntry): boolean => {
     if (entry.type === 'directory') {
       return Boolean(
-        onNewFile || onNewFolder || onCopyFilePath || onRename || onRevealInFolder,
+        onNewFile ||
+          onNewFolder ||
+          onInsertMention ||
+          onCopyFilePath ||
+          onCopyRelativePath ||
+          onCopyEntryName ||
+          onRename ||
+          onRevealInFolder,
       );
     }
     return Boolean(
@@ -202,6 +215,8 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
         canOpenEntryInSidebarBrowser(entry) ||
         onInsertMention ||
         onCopyFilePath ||
+        onCopyRelativePath ||
+        onCopyEntryName ||
         onRename ||
         onRevealInFolder ||
         canOpenEntryInBrowser(entry) ||
@@ -335,9 +350,10 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
   const menuActions = useMemo<TreeMenuAction[]>(() => {
     if (!menu) return [];
     const entry = menu.entry;
+    const isDirectory = entry.type === 'directory';
     const close = () => setMenu(null);
     const actions: TreeMenuAction[] = [];
-    if (entry.type === 'directory') {
+    if (isDirectory) {
       if (onNewFile) {
         actions.push({
           key: 'new-file',
@@ -357,17 +373,6 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
           onSelect: () => {
             close();
             onNewFolder(entry.relPath);
-          },
-        });
-      }
-      if (onCopyFilePath) {
-        actions.push({
-          key: 'copy-folder-path',
-          icon: Clipboard,
-          label: t('ccAgent.workdirBrowse.treeMenu.copyFolderPath'),
-          onSelect: () => {
-            close();
-            onCopyFilePath(entry);
           },
         });
       }
@@ -394,28 +399,58 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
           },
         });
       }
-      if (onInsertMention) {
-        actions.push({
-          key: 'insert-mention',
-          icon: AtSign,
-          label: t('ccAgent.sidebar.fileTree.insertMention'),
-          onSelect: () => {
-            close();
-            onInsertMention(entry);
-          },
-        });
-      }
-      if (onCopyFilePath) {
-        actions.push({
-          key: 'copy-path',
-          icon: Clipboard,
-          label: t('ccAgent.workdirBrowse.treeMenu.copyFilePath'),
-          onSelect: () => {
-            close();
-            onCopyFilePath(entry);
-          },
-        });
-      }
+    }
+    if (onInsertMention) {
+      actions.push({
+        key: 'insert-mention',
+        icon: AtSign,
+        label: t('ccAgent.sidebar.fileTree.insertMention'),
+        onSelect: () => {
+          close();
+          onInsertMention(entry);
+        },
+      });
+    }
+    if (onCopyFilePath) {
+      actions.push({
+        key: 'copy-path',
+        icon: Clipboard,
+        label: t(
+          isDirectory
+            ? 'ccAgent.workdirBrowse.treeMenu.copyFolderPath'
+            : 'ccAgent.workdirBrowse.treeMenu.copyFilePath',
+        ),
+        onSelect: () => {
+          close();
+          onCopyFilePath(entry);
+        },
+      });
+    }
+    if (onCopyRelativePath) {
+      actions.push({
+        key: 'copy-relative-path',
+        icon: ClipboardCopy,
+        label: t('ccAgent.workdirBrowse.treeMenu.copyRelativePath'),
+        onSelect: () => {
+          close();
+          onCopyRelativePath(entry);
+        },
+      });
+    }
+    if (onCopyEntryName) {
+      actions.push({
+        key: 'copy-name',
+        icon: Copy,
+        label: t(
+          isDirectory
+            ? 'ccAgent.workdirBrowse.treeMenu.copyFolderName'
+            : 'ccAgent.workdirBrowse.treeMenu.copyFileName',
+        ),
+        onSelect: () => {
+          close();
+          onCopyEntryName(entry);
+        },
+      });
     }
     if (onRename) {
       actions.push({
@@ -439,7 +474,7 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
         },
       });
     }
-    if (entry.type === 'file') {
+    if (!isDirectory) {
       if (canOpenEntryInBrowser(entry)) {
         actions.push({
           key: 'open-in-browser',
@@ -467,7 +502,9 @@ export const FileTreeView = forwardRef<FileTreeViewHandle, FileTreeViewProps>(fu
     return actions;
   }, [
     menu,
+    onCopyEntryName,
     onCopyFilePath,
+    onCopyRelativePath,
     onDeleteFile,
     onInsertMention,
     onNewFile,
@@ -758,7 +795,7 @@ const FileTreeRow = memo(function FileTreeRow({
         />
         <span className="min-w-0 flex-1 truncate">{entry.name}</span>
       </button>
-      {!isFolder && onInsertMention ? (
+      {onInsertMention ? (
         <Tip text={t('ccAgent.sidebar.fileTree.insertMention')} side="left">
           <button
             type="button"

@@ -23624,7 +23624,8 @@
         "insertMention": "Referenciar no campo de texto",
         "pageHint": "Clique em um arquivo para referenciá-lo no campo de texto · Clique com o botão direito para mais",
         "pathCopied": "Caminho do arquivo copiado para a área de transferência",
-        "copyFailed": "Falha ao copiar o caminho do arquivo"
+        "copyFailed": "Falha ao copiar o caminho do arquivo",
+        "nameCopied": "Nome copiado para a área de transferência"
       }
     },
     "rename": {
@@ -23919,8 +23920,11 @@
         "rename": "Renomear",
         "openInFileBrowser": "Abrir no gerenciador de arquivos",
         "showInFolder": "Mostrar na pasta",
-        "copyFilePath": "Copiar caminho do arquivo",
-        "copyFolderPath": "Copiar caminho da pasta",
+        "copyFilePath": "Copiar caminho completo",
+        "copyFolderPath": "Copiar caminho completo",
+        "copyRelativePath": "Copiar caminho relativo",
+        "copyFileName": "Copiar nome do arquivo",
+        "copyFolderName": "Copiar nome da pasta",
         "deleteFile": "Excluir arquivo"
       },
       "searchPanel": {
@@ -23957,6 +23961,7 @@
       "renameFailed": "Falha ao renomear: {{message}}",
       "pathCopied": "Caminho copiado",
       "copyFailed": "Falha ao copiar. Copie manualmente",
+      "nameCopied": "Nome copiado",
       "tabClose": "Fechar {{name}}",
       "tabMenu": {
         "copyPath": "Copiar caminho",

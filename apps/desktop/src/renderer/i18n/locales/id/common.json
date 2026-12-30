@@ -23247,7 +23247,8 @@
         "insertMention": "Rujuk di kolom input",
         "pageHint": "Klik berkas untuk merujuknya di kolom input · Klik kanan untuk lainnya",
         "pathCopied": "Jalur berkas disalin ke papan klip",
-        "copyFailed": "Gagal menyalin jalur berkas"
+        "copyFailed": "Gagal menyalin jalur berkas",
+        "nameCopied": "Nama disalin ke papan klip"
       }
     },
     "rename": {
@@ -23542,8 +23543,11 @@
         "rename": "Ganti nama",
         "openInFileBrowser": "Buka di penjelajah berkas",
         "showInFolder": "Tampilkan di folder",
-        "copyFilePath": "Salin path berkas",
-        "copyFolderPath": "Salin jalur folder",
+        "copyFilePath": "Salin path lengkap",
+        "copyFolderPath": "Salin path lengkap",
+        "copyRelativePath": "Salin path relatif",
+        "copyFileName": "Salin nama berkas",
+        "copyFolderName": "Salin nama folder",
         "deleteFile": "Hapus berkas"
       },
       "searchPanel": {
@@ -23578,6 +23582,7 @@
       "renameFailed": "Gagal mengganti nama: {{message}}",
       "pathCopied": "Path disalin",
       "copyFailed": "Gagal menyalin. Salin secara manual.",
+      "nameCopied": "Nama disalin",
       "tabClose": "Tutup {{name}}",
       "tabMenu": {
         "copyPath": "Salin path",

@@ -23146,7 +23146,8 @@
         "insertMention": "入力欄で参照",
         "pageHint": "ファイルをクリックして入力欄で参照 · 右クリックでその他",
         "pathCopied": "ファイルパスをクリップボードにコピーしました",
-        "copyFailed": "ファイルパスのコピーに失敗しました"
+        "copyFailed": "ファイルパスのコピーに失敗しました",
+        "nameCopied": "名前をクリップボードにコピーしました"
       }
     },
     "rename": {
@@ -23441,8 +23442,11 @@
         "rename": "名前を変更",
         "openInFileBrowser": "ファイルブラウザで開く",
         "showInFolder": "フォルダーで表示",
-        "copyFilePath": "ファイルパスをコピー",
-        "copyFolderPath": "フォルダーのパスをコピー",
+        "copyFilePath": "フルパスをコピー",
+        "copyFolderPath": "フルパスをコピー",
+        "copyRelativePath": "相対パスをコピー",
+        "copyFileName": "ファイル名をコピー",
+        "copyFolderName": "フォルダー名をコピー",
         "deleteFile": "ファイルを削除"
       },
       "searchPanel": {
@@ -23477,6 +23481,7 @@
       "renameFailed": "名前の変更に失敗：{{message}}",
       "pathCopied": "パスをコピーしました",
       "copyFailed": "コピーに失敗しました。手動でコピーしてください",
+      "nameCopied": "名前をコピーしました",
       "tabClose": "{{name}} を閉じる",
       "tabMenu": {
         "copyPath": "パスをコピー",

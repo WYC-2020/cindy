@@ -23323,7 +23323,8 @@
         "insertMention": "Im Eingabefeld referenzieren",
         "pageHint": "Datei anklicken, um sie im Eingabefeld zu referenzieren · Rechtsklick für mehr",
         "pathCopied": "Dateipfad in die Zwischenablage kopiert",
-        "copyFailed": "Dateipfad kopieren fehlgeschlagen"
+        "copyFailed": "Dateipfad kopieren fehlgeschlagen",
+        "nameCopied": "Name in die Zwischenablage kopiert"
       }
     },
     "rename": {
@@ -23618,8 +23619,11 @@
         "rename": "Umbenennen",
         "openInFileBrowser": "Im Dateimanager öffnen",
         "showInFolder": "Im Ordner anzeigen",
-        "copyFilePath": "Dateipfad kopieren",
-        "copyFolderPath": "Ordnerpfad kopieren",
+        "copyFilePath": "Vollständigen Pfad kopieren",
+        "copyFolderPath": "Vollständigen Pfad kopieren",
+        "copyRelativePath": "Relativen Pfad kopieren",
+        "copyFileName": "Dateinamen kopieren",
+        "copyFolderName": "Ordnernamen kopieren",
         "deleteFile": "Datei löschen"
       },
       "searchPanel": {
@@ -23654,6 +23658,7 @@
       "renameFailed": "Umbenennen fehlgeschlagen: {{message}}",
       "pathCopied": "Pfad kopiert",
       "copyFailed": "Kopieren fehlgeschlagen, bitte manuell kopieren",
+      "nameCopied": "Name kopiert",
       "tabClose": "{{name}} schließen",
       "tabMenu": {
         "copyPath": "Pfad kopieren",

@@ -3,9 +3,11 @@ import type { Editor } from '@tiptap/core';
 import type { ReactNode } from 'react';
 import { appendMentionChip } from './mentionChipInsertion';
 
+export type ComposerMentionEntryKind = 'file' | 'dir';
+
 interface ComposerEditorBridgeValue {
   editorRef: React.MutableRefObject<Editor | null>;
-  insertFileMention: (relPath: string, name: string) => void;
+  insertMention: (kind: ComposerMentionEntryKind, relPath: string, name: string) => void;
 }
 
 const ComposerEditorContext = createContext<ComposerEditorBridgeValue | null>(null);
@@ -13,17 +15,20 @@ const ComposerEditorContext = createContext<ComposerEditorBridgeValue | null>(nu
 export function ComposerEditorProvider({ children }: { children: ReactNode }): ReactNode {
   const editorRef = useRef<Editor | null>(null);
 
-  const insertFileMention = useCallback((relPath: string, name: string) => {
-    const editor = editorRef.current;
-    if (!editor || editor.isDestroyed) return;
-    appendMentionChip(
-      editor,
-      { kind: 'file', label: name, path: relPath },
-      {},
-    );
-  }, []);
+  const insertMention = useCallback(
+    (kind: ComposerMentionEntryKind, relPath: string, name: string) => {
+      const editor = editorRef.current;
+      if (!editor || editor.isDestroyed) return;
+      appendMentionChip(
+        editor,
+        { kind, label: name, path: relPath },
+        {},
+      );
+    },
+    [],
+  );
 
-  const value: ComposerEditorBridgeValue = { editorRef, insertFileMention };
+  const value: ComposerEditorBridgeValue = { editorRef, insertMention };
 
   return <ComposerEditorContext.Provider value={value}>{children}</ComposerEditorContext.Provider>;
 }

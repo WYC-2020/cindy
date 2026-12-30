@@ -23321,7 +23321,8 @@
         "insertMention": "Reference in input",
         "pageHint": "Click a file to reference it in the input · Right-click for more",
         "pathCopied": "File path copied to clipboard",
-        "copyFailed": "Failed to copy file path"
+        "copyFailed": "Failed to copy file path",
+        "nameCopied": "Name copied to clipboard"
       }
     },
     "rename": {
@@ -23616,8 +23617,11 @@
         "rename": "Rename",
         "openInFileBrowser": "Open in file browser",
         "showInFolder": "Show In Folder",
-        "copyFilePath": "Copy File Path",
-        "copyFolderPath": "Copy Folder Path",
+        "copyFilePath": "Copy Full Path",
+        "copyFolderPath": "Copy Full Path",
+        "copyRelativePath": "Copy Relative Path",
+        "copyFileName": "Copy File Name",
+        "copyFolderName": "Copy Folder Name",
         "deleteFile": "Delete File"
       },
       "searchPanel": {
@@ -23652,6 +23656,7 @@
       "renameFailed": "Rename failed: {{message}}",
       "pathCopied": "Path copied",
       "copyFailed": "Couldn’t copy. Copy it manually.",
+      "nameCopied": "Name copied",
       "tabClose": "Close {{name}}",
       "tabMenu": {
         "copyPath": "Copy Path",

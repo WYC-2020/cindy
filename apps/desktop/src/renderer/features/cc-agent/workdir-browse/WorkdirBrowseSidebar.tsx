@@ -507,18 +507,38 @@ export function WorkdirBrowseSidebar({
     ],
   );
 
-  const handleCopyFilePath = useCallback(
-    async (entry: DirEntry) => {
-      const abs = toOsAbsolutePath(workdir, entry.relPath);
+  const copyText = useCallback(
+    async (text: string, successKey: string) => {
       try {
-        await navigator.clipboard.writeText(abs);
-        toast.success(t('ccAgent.workdirBrowse.pathCopied'));
+        await navigator.clipboard.writeText(text);
+        toast.success(t(successKey));
       } catch (err) {
         log.warn('clipboard write failed', err);
         toast.warning(t('ccAgent.workdirBrowse.copyFailed'));
       }
     },
-    [workdir, t],
+    [t],
+  );
+
+  const handleCopyFilePath = useCallback(
+    (entry: DirEntry) => {
+      void copyText(toOsAbsolutePath(workdir, entry.relPath), 'ccAgent.workdirBrowse.pathCopied');
+    },
+    [copyText, workdir],
+  );
+
+  const handleCopyRelativePath = useCallback(
+    (entry: DirEntry) => {
+      void copyText(entry.relPath, 'ccAgent.workdirBrowse.pathCopied');
+    },
+    [copyText],
+  );
+
+  const handleCopyEntryName = useCallback(
+    (entry: DirEntry) => {
+      void copyText(entry.name, 'ccAgent.workdirBrowse.nameCopied');
+    },
+    [copyText],
   );
 
   return (
@@ -632,6 +652,8 @@ export function WorkdirBrowseSidebar({
               onNewFolder={handleNewFolder}
               onDeleteFile={handleDeleteFile}
               onCopyFilePath={handleCopyFilePath}
+              onCopyRelativePath={handleCopyRelativePath}
+              onCopyEntryName={handleCopyEntryName}
               onRevealInFolder={remoteHostId || deviceId ? undefined : handleRevealInFolder}
               onOpenInSidebarBrowser={handleOpenInSidebarBrowser}
               onOpenInBrowser={handleOpenInBrowser}

@@ -23146,7 +23146,8 @@
         "insertMention": "參照到輸入框",
         "pageHint": "點擊檔案參照到輸入框 · 右鍵查看更多",
         "pathCopied": "已複製檔案路徑到剪貼簿",
-        "copyFailed": "複製檔案路徑失敗"
+        "copyFailed": "複製檔案路徑失敗",
+        "nameCopied": "名稱已複製到剪貼簿"
       }
     },
     "rename": {
@@ -23441,8 +23442,11 @@
         "rename": "重新命名",
         "openInFileBrowser": "在檔案瀏覽器檢視",
         "showInFolder": "在資料夾中顯示",
-        "copyFilePath": "複製檔案路徑",
-        "copyFolderPath": "複製資料夾路徑",
+        "copyFilePath": "複製完整路徑",
+        "copyFolderPath": "複製完整路徑",
+        "copyRelativePath": "複製相對路徑",
+        "copyFileName": "複製檔案名稱",
+        "copyFolderName": "複製資料夾名稱",
         "deleteFile": "刪除檔案"
       },
       "searchPanel": {
@@ -23477,6 +23481,7 @@
       "renameFailed": "重新命名失敗：{{message}}",
       "pathCopied": "已複製路徑",
       "copyFailed": "複製失敗，請手動複製",
+      "nameCopied": "已複製名稱",
       "tabClose": "關閉 {{name}}",
       "tabMenu": {
         "copyPath": "複製路徑",

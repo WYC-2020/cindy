@@ -23624,7 +23624,8 @@
         "insertMention": "Référencer dans la saisie",
         "pageHint": "Cliquez sur un fichier pour le référencer dans la saisie · Clic droit pour plus",
         "pathCopied": "Chemin du fichier copié dans le presse-papiers",
-        "copyFailed": "Impossible de copier le chemin du fichier"
+        "copyFailed": "Impossible de copier le chemin du fichier",
+        "nameCopied": "Nom copié dans le presse-papiers"
       }
     },
     "rename": {
@@ -23919,8 +23920,11 @@
         "rename": "Renommer",
         "openInFileBrowser": "Ouvrir dans le navigateur de fichiers",
         "showInFolder": "Afficher dans le dossier",
-        "copyFilePath": "Copier le chemin du fichier",
-        "copyFolderPath": "Copier le chemin du dossier",
+        "copyFilePath": "Copier le chemin complet",
+        "copyFolderPath": "Copier le chemin complet",
+        "copyRelativePath": "Copier le chemin relatif",
+        "copyFileName": "Copier le nom du fichier",
+        "copyFolderName": "Copier le nom du dossier",
         "deleteFile": "Supprimer le fichier"
       },
       "searchPanel": {
@@ -23957,6 +23961,7 @@
       "renameFailed": "Échec du renommage : {{message}}",
       "pathCopied": "Chemin copié",
       "copyFailed": "Échec de la copie, veuillez copier manuellement",
+      "nameCopied": "Nom copié",
       "tabClose": "Fermer {{name}}",
       "tabMenu": {
         "copyPath": "Copier le chemin",

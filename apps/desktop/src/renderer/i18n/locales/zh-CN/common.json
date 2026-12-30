@@ -23146,7 +23146,8 @@
         "insertMention": "引用到输入框",
         "pageHint": "单击文件引用到输入框 · 右键查看更多",
         "pathCopied": "文件路径已复制到剪贴板",
-        "copyFailed": "复制文件路径失败"
+        "copyFailed": "复制文件路径失败",
+        "nameCopied": "名称已复制到剪贴板"
       }
     },
     "rename": {
@@ -23441,8 +23442,11 @@
         "rename": "重命名",
         "openInFileBrowser": "在文件浏览器查看",
         "showInFolder": "在文件夹中显示",
-        "copyFilePath": "复制文件路径",
-        "copyFolderPath": "复制文件夹路径",
+        "copyFilePath": "复制完整路径",
+        "copyFolderPath": "复制完整路径",
+        "copyRelativePath": "复制相对路径",
+        "copyFileName": "复制文件名",
+        "copyFolderName": "复制文件夹名",
         "deleteFile": "删除文件"
       },
       "searchPanel": {
@@ -23477,6 +23481,7 @@
       "renameFailed": "重命名失败：{{message}}",
       "pathCopied": "已复制路径",
       "copyFailed": "复制失败，请手动复制",
+      "nameCopied": "已复制名称",
       "tabClose": "关闭 {{name}}",
       "tabMenu": {
         "copyPath": "复制路径",

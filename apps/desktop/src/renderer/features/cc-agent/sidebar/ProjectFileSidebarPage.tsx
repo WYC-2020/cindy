@@ -50,45 +50,76 @@ export function ProjectFileSidebarPage({ project, onBack }: ProjectFileSidebarPa
     [filterQuery, projectFiles.files],
   );
 
-  const copyPath = useCallback(
-    async (relPath: string) => {
-      const abs = toOsAbsolutePath(workdir, relPath);
+  const copyText = useCallback(
+    async (text: string, successKey: string) => {
       try {
-        await navigator.clipboard.writeText(abs);
-        toast.success(t('ccAgent.sidebar.fileTree.pathCopied'));
+        await navigator.clipboard.writeText(text);
+        toast.success(t(successKey));
       } catch (err) {
         log.warn('clipboard write failed', err);
         toast.warning(t('ccAgent.sidebar.fileTree.copyFailed'));
       }
     },
-    [workdir, t],
+    [t],
   );
 
-  const referenceFile = useCallback(
+  const copyPath = useCallback(
     (relPath: string) => {
+      void copyText(toOsAbsolutePath(workdir, relPath), 'ccAgent.sidebar.fileTree.pathCopied');
+    },
+    [copyText, workdir],
+  );
+
+  const referenceEntry = useCallback(
+    (kind: 'file' | 'dir', relPath: string, name: string) => {
       setSelectedPath(relPath);
       const editor = bridge?.editorRef.current ?? null;
       if (bridge && editor && !editor.isDestroyed) {
-        bridge.insertFileMention(relPath, basename(relPath));
+        bridge.insertMention(kind, relPath, name);
         return;
       }
-      void copyPath(relPath);
+      copyPath(relPath);
     },
     [bridge, copyPath],
   );
 
+  const referenceFile = useCallback(
+    (relPath: string) => {
+      referenceEntry('file', relPath, basename(relPath));
+    },
+    [referenceEntry],
+  );
+
   const handleInsertMention = useCallback(
     (entry: DirEntry) => {
-      referenceFile(entry.relPath);
+      referenceEntry(
+        entry.type === 'directory' ? 'dir' : 'file',
+        entry.relPath,
+        entry.name || basename(entry.relPath),
+      );
     },
-    [referenceFile],
+    [referenceEntry],
   );
 
   const handleCopyFilePath = useCallback(
     (entry: DirEntry) => {
-      void copyPath(entry.relPath);
+      copyPath(entry.relPath);
     },
     [copyPath],
+  );
+
+  const handleCopyRelativePath = useCallback(
+    (entry: DirEntry) => {
+      void copyText(entry.relPath, 'ccAgent.sidebar.fileTree.pathCopied');
+    },
+    [copyText],
+  );
+
+  const handleCopyEntryName = useCallback(
+    (entry: DirEntry) => {
+      void copyText(entry.name, 'ccAgent.sidebar.fileTree.nameCopied');
+    },
+    [copyText],
   );
 
   const handleRefresh = useCallback(() => {
@@ -159,6 +190,8 @@ export function ProjectFileSidebarPage({ project, onBack }: ProjectFileSidebarPa
               onRetry={handleRefresh}
               onInsertMention={handleInsertMention}
               onCopyFilePath={handleCopyFilePath}
+              onCopyRelativePath={handleCopyRelativePath}
+              onCopyEntryName={handleCopyEntryName}
               onRevealInFolder={
                 remoteHostId || deviceId ? undefined : handleRevealInFolder
               }

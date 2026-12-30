@@ -23146,7 +23146,8 @@
         "insertMention": "입력창에 참조",
         "pageHint": "파일을 클릭해 입력창에 참조 · 마우스 오른쪽 클릭으로 더 보기",
         "pathCopied": "파일 경로가 클립보드에 복사되었습니다",
-        "copyFailed": "파일 경로 복사 실패"
+        "copyFailed": "파일 경로 복사 실패",
+        "nameCopied": "이름이 클립보드에 복사되었습니다"
       }
     },
     "rename": {
@@ -23441,8 +23442,11 @@
         "rename": "이름 변경",
         "openInFileBrowser": "파일 브라우저에서 열기",
         "showInFolder": "폴더에서 보기",
-        "copyFilePath": "파일 경로 복사",
-        "copyFolderPath": "폴더 경로 복사",
+        "copyFilePath": "전체 경로 복사",
+        "copyFolderPath": "전체 경로 복사",
+        "copyRelativePath": "상대 경로 복사",
+        "copyFileName": "파일 이름 복사",
+        "copyFolderName": "폴더 이름 복사",
         "deleteFile": "파일 삭제"
       },
       "searchPanel": {
@@ -23477,6 +23481,7 @@
       "renameFailed": "이름 변경 실패: {{message}}",
       "pathCopied": "경로를 복사했습니다",
       "copyFailed": "복사 실패. 수동으로 복사하세요",
+      "nameCopied": "이름 복사됨",
       "tabClose": "{{name}} 닫기",
       "tabMenu": {
         "copyPath": "경로 복사",
